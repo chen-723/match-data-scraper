@@ -1,0 +1,58 @@
+{
+  "name": "match-data-scraper",
+  "version": "1.0.0",
+  "description": "一个用于抓取比赛数据的工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "chcp 65001 | electron .",
+    "predist": "robocopy .\\node_modules\\playwright-core\\.local-browsers .\\packaged-browsers /E /NFL /NDL /NJH /NJS /NC /NS /NP || rem",
+    "dist": "electron-builder",
+    "postdist": "rmdir /S /Q .\\packaged-browsers",
+    "browsers:clean": "playwright uninstall",
+    "browsers:install-chromium": "playwright install chromium"
+  },
+  "author": "123",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^29.1.5",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "p-limit": "^7.1.1",
+    "playwright": "^1.42.1"
+  },
+  "build": {
+    "appId": "com.example.matchdatascraper",
+    "productName": "比赛数据分析工具",
+    "asar": true,
+     "asarUnpack": [
+    "**/*.node", 
+    "**/node_modules/playwright-core/**/*", 
+    "**/node_modules/playwright/**/*",       
+    "**/node_modules/p-limit/**/*"           
+  ],
+    "extraResources": [
+      {
+        "from": "packaged-browsers",
+        "to": "playwright-browsers",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "files": [
+      "**/*",
+      "favoriteWorker.js",
+      "!node_modules/playwright-core/.local-browsers/**/*",
+      "!packaged-browsers/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

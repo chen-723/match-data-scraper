@@ -1,0 +1,3456 @@
+{
+  "last_update": "2025-09-16T05:10:32.000Z",
+  "data": [
+    {
+      "match_id_on_site": "8151263",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "萨顿联",
+      "away_team": "布莱顿U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151259",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "斯肯索普",
+      "away_team": "利兹联U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.600",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.100",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151271",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "威尔德斯通",
+      "away_team": "莱斯特城U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151267",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "禾京",
+      "away_team": "南安普敦U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "0",
+              "away_odds": "0.770",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8130071",
+      "league_name": "美国公开赛冠军杯",
+      "match_time": "2025-09-16T20:00:00.000Z",
+      "home_team": "纳什维尔",
+      "away_team": "费城联",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151255",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "索利哈尔",
+      "away_team": "伯恩利U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "0.5",
+              "away_odds": "0.780",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150983",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "卢沙奥林",
+      "away_team": "海德联",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150971",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "利克镇",
+      "away_team": "汉德尼斯佛",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.780",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8158225",
+      "league_name": "摩洛哥甲组联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "马拉肯查",
+      "away_team": "贝尔卡勒",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.660",
+              "handicap": "1",
+              "away_odds": "1.100",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150967",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "伊肯斯顿城",
+      "away_team": "克利索普斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150963",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "真斯布洛治",
+      "away_team": "惠特比镇",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151023",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "沃灵顿莱兰兹",
+      "away_team": "阿什顿联",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.720",
+              "handicap": "0",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151275",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:30:00.000Z",
+      "home_team": "巴克利城",
+      "away_team": "曼联U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151011",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "斯托克顿镇",
+      "away_team": "古斯雷",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.820",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8155163",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "罗奇代尔",
+      "away_team": "布莱克本U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.840",
+              "handicap": "1.5",
+              "away_odds": "0.860",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151007",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "佩雷斯科",
+      "away_team": "沃灵顿城",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154721",
+      "league_name": "希腊杯",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "伊利欧宝利斯",
+      "away_team": "沃罗斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.770",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150995",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "班伯桥",
+      "away_team": "史托克布理治",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.050",
+              "handicap": "1",
+              "away_odds": "0.650",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151279",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "谭禾夫",
+      "away_team": "埃弗顿U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "0.5",
+              "away_odds": "0.760",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151027",
+      "league_name": "英格兰北部超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "赫布本",
+      "away_team": "沃京顿",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0.5",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153409",
+      "league_name": "沙特甲组联赛",
+      "match_time": "2025-09-16T11:55:00.000Z",
+      "home_team": "查巴莱",
+      "away_team": "亚哈",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "0.5",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153405",
+      "league_name": "沙特甲组联赛",
+      "match_time": "2025-09-16T11:45:00.000Z",
+      "home_team": "雷德",
+      "away_team": "巴腾",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139955",
+      "league_name": "南非超级联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "茨普帕",
+      "away_team": "轨道学院",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.730",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153413",
+      "league_name": "沙特甲组联赛",
+      "match_time": "2025-09-16T13:45:00.000Z",
+      "home_team": "费萨里哈曼",
+      "away_team": "阿拉毕安萘哉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.650",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.110",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8166385",
+      "league_name": "北马其顿甲组联赛",
+      "match_time": "2025-09-16T09:30:00.000Z",
+      "home_team": "巴什基米库马诺沃",
+      "away_team": "希林克斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8166381",
+      "league_name": "北马其顿甲组联赛",
+      "match_time": "2025-09-16T09:30:00.000Z",
+      "home_team": "马其顿尼亚",
+      "away_team": "布雷拉斯特鲁米察",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0.5",
+              "away_odds": "0.810",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156973",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "路肯瓦德",
+      "away_team": "萨伦多夫赫塔队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.840",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156969",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "阿格利尼克",
+      "away_team": "马瑟维兹英",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.840",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156965",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "柏林迪那摩",
+      "away_team": "葛瑞福斯瓦尔德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.040",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.720",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156961",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "茨维考",
+      "away_team": "马格德堡青年队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "0",
+              "away_odds": "0.960",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151495",
+      "league_name": "俄罗斯杯",
+      "match_time": "2025-09-16T09:30:00.000Z",
+      "home_team": "奥伦堡",
+      "away_team": "喀山鲁宾",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.940",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139963",
+      "league_name": "南非超级联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "凯泽酋长",
+      "away_team": "瑟库库内联",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.750",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8143805",
+      "league_name": "爱尔兰女子超级联赛",
+      "match_time": "2025-09-16T14:30:00.000Z",
+      "home_team": "韦克斯福德(女)",
+      "away_team": "布咸美恩斯(女)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.750",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139959",
+      "league_name": "南非超级联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "德班城",
+      "away_team": "西维勒",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.740",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156981",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "艾伦堡",
+      "away_team": "巴贝尔斯堡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.910",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151155",
+      "league_name": "印度米佐拉姆超级联赛",
+      "match_time": "2025-09-16T05:30:00.000Z",
+      "home_team": "MLS",
+      "away_team": "隆格莱伊",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.730",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.090",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8156977",
+      "league_name": "德国东北部联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "车米萊比錫",
+      "away_team": "埃尔福特",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.160",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.600",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161525",
+      "league_name": "俄罗斯乙组联赛B",
+      "match_time": "2025-09-16T11:30:00.000Z",
+      "home_team": "斯巴达克坦波夫",
+      "away_team": "兹纳米亚",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.820",
+              "handicap": "0",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151503",
+      "league_name": "俄罗斯杯",
+      "match_time": "2025-09-16T13:45:00.000Z",
+      "home_team": "诺夫哥罗德",
+      "away_team": "戴拿模马卡马哈奇卡拉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "0",
+              "away_odds": "0.940",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151499",
+      "league_name": "俄罗斯杯",
+      "match_time": "2025-09-16T11:45:00.000Z",
+      "home_team": "阿克伦",
+      "away_team": "莫斯科火车头",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.910",
+              "handicap": "0.5",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151071",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "赫尔城U21",
+      "away_team": "查尔顿U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.910",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151067",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "哈德斯菲尔德U21",
+      "away_team": "卡迪夫城U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.670",
+              "handicap": "0.5",
+              "away_odds": "1.090",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151039",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T07:00:00.000Z",
+      "home_team": "巴恩斯利U21",
+      "away_team": "沃特福德U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "0.5",
+              "away_odds": "0.830",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151095",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "谢菲尔德联U21",
+      "away_team": "米尔沃尔U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.740",
+              "handicap": "1",
+              "away_odds": "1.020",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151091",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "富力特城U21",
+      "away_team": "布里斯托城U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151087",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "彼德堡U21",
+      "away_team": "科尔切斯特联U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.700",
+              "handicap": "1",
+              "away_odds": "1.060",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151083",
+      "league_name": "英格兰职业联赛U21",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "维冈竞技U21",
+      "away_team": "斯旺西U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.790",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8146791",
+      "league_name": "马耳他超级联赛",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "扎巴尔圣巴特克",
+      "away_team": "咸仑斯巴坦",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "1",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8146787",
+      "league_name": "马耳他超级联赛",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "佛罗里亚纳",
+      "away_team": "瓦莱塔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.820",
+              "handicap": "0.5",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8158697",
+      "league_name": "以色列超级联赛",
+      "match_time": "2025-09-16T12:30:00.000Z",
+      "home_team": "彼达提克瓦夏普",
+      "away_team": "特拉维夫马卡比",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "1.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153429",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "尤文图斯U19",
+      "away_team": "多特蒙德U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.020",
+              "handicap": "0.5",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153421",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "本菲卡U19",
+      "away_team": "卡拉巴克U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.740",
+              "handicap": "4 / 4.5",
+              "away_odds": "0.960",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153437",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "PSV埃因霍温U19",
+      "away_team": "圣吉罗斯U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.690",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.130",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153433",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "托特纳姆热刺U19",
+      "away_team": "比雷亚雷亚尔U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.870",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139721",
+      "league_name": "北爱尔兰超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "拉恩",
+      "away_team": "克鲁萨德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "1",
+              "away_odds": "0.770",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139717",
+      "league_name": "北爱尔兰超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "巴利米纳",
+      "away_team": "林菲尔德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151389",
+      "league_name": "立陶宛杯",
+      "match_time": "2025-09-16T11:30:00.000Z",
+      "home_team": "苏杜瓦",
+      "away_team": "帕纳瓦兹",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.890",
+              "handicap": "0.5",
+              "away_odds": "0.810",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151251",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "特鲁罗市",
+      "away_team": "富勒姆U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154681",
+      "league_name": "哈萨克斯坦超级联赛",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "杰提斯",
+      "away_team": "卡萨尔克孜勒奥尔达",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.120",
+              "handicap": "0.5",
+              "away_odds": "0.700",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151247",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "格兰森林流浪者",
+      "away_team": "狼队U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151099",
+      "league_name": "爱沙尼亚甲组联赛",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "塔马卡",
+      "away_team": "派尔努瓦普斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.660",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.040",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150939",
+      "league_name": "英格兰伊斯米安超级联赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "查塔姆",
+      "away_team": "克雷威利",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0.5",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8142401",
+      "league_name": "捷克国家联赛",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "Artis Brno",
+      "away_team": "治鲁迪",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.970",
+              "handicap": "1",
+              "away_odds": "0.790",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151379",
+      "league_name": "瑞典女子杯",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "特雷勒堡(女)",
+      "away_team": "马尔默(女)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "2.5",
+              "away_odds": "0.760",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151385",
+      "league_name": "威尔士斯联赛杯",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "兰迪德诺",
+      "away_team": "登比城",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "1",
+              "away_odds": "0.960",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153425",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T10:00:00.000Z",
+      "home_team": "皇家马德里U19",
+      "away_team": "马赛U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "1.5 / 2",
+              "away_odds": "0.860",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161529",
+      "league_name": "乌兹别克职业联赛",
+      "match_time": "2025-09-16T07:30:00.000Z",
+      "home_team": "塔什干火车头",
+      "away_team": "奥林匹克莫比乌兹",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151243",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "布瑞特伊",
+      "away_team": "诺丁汉森林U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151179",
+      "league_name": "波兰乙组联赛",
+      "match_time": "2025-09-16T11:00:00.000Z",
+      "home_team": "LKS罗兹II队",
+      "away_team": "桑德克亚",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151239",
+      "league_name": "英格兰足球协会全国联赛杯",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "波士顿联",
+      "away_team": "桑德兰U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165551",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "阿森纳",
+      "away_team": "PSV埃因霍温",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161437",
+      "league_name": "阿根廷后备全国联赛",
+      "match_time": "2025-09-16T11:00:00.000Z",
+      "home_team": "圣太摩(后备)",
+      "away_team": "沙兰迪兵工厂(后备)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.720",
+              "handicap": "0",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165555",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T14:15:00.000Z",
+      "home_team": "希拉尔",
+      "away_team": "水晶宫",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.890",
+              "handicap": "1",
+              "away_odds": "0.930",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165553",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "圣吉罗斯",
+      "away_team": "毕尔巴鄂竞技",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.790",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.030",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8143525",
+      "league_name": "哥伦比亚乙组联赛",
+      "match_time": "2025-09-16T17:00:00.000Z",
+      "home_team": "修罗",
+      "away_team": "卡利博卡青年",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.110",
+              "handicap": "1",
+              "away_odds": "0.650",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8166389",
+      "league_name": "阿尔及利亚乙组联赛",
+      "match_time": "2025-09-16T11:00:00.000Z",
+      "home_team": "海米斯海什纳",
+      "away_team": "比斯克拉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.600",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.100",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153441",
+      "league_name": "加勒比海杯",
+      "match_time": "2025-09-16T20:00:00.000Z",
+      "home_team": "千里达及多巴哥中央俱乐部",
+      "away_team": "莫卡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.010",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150847",
+      "league_name": "不丹超级联赛",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "哲姆湖城",
+      "away_team": "丹松",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "3 / 3.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161555",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "哈塔斯堡",
+      "away_team": "埃西亚斯38",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "1.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151479",
+      "league_name": "荷兰乙组联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "瓦尔维克",
+      "away_team": "维迪斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "1.5 / 2",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8105761",
+      "league_name": "荷兰乙组联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "马斯特里赫特",
+      "away_team": "邓伯什",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.030",
+              "handicap": "0",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165557",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "阿斯顿维拉",
+      "away_team": "谢周三",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.970",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8105757",
+      "league_name": "荷兰乙组联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "赫尔蒙德",
+      "away_team": "乌德勒支青年队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8105753",
+      "league_name": "荷兰乙组联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "奥斯",
+      "away_team": "芬洛",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "0",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8113383",
+      "league_name": "美国职业大联盟",
+      "match_time": "2025-09-16T19:30:00.000Z",
+      "home_team": "迈阿密国际",
+      "away_team": "西雅图海湾人",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.980",
+              "handicap": "0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8123845",
+      "league_name": "瑞典超级甲组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "赫尔辛堡",
+      "away_team": "兰斯干拿",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.010",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8155159",
+      "league_name": "法国乙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "布洛涅",
+      "away_team": "巴斯蒂亚",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.100",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.780",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153445",
+      "league_name": "奥地利杯",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "SVG莱歇瑙",
+      "away_team": "沃尔夫斯贝格",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "2.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8136305",
+      "league_name": "英格兰联赛杯",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "谢周三",
+      "away_team": "格里姆斯比",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.010",
+              "handicap": "0",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165561",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "尤文图斯",
+      "away_team": "托特纳姆热刺",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "0",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165559",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "皇家马德里",
+      "away_team": "本菲卡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.840",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151183",
+      "league_name": "葡萄牙联赛U23",
+      "match_time": "2025-09-16T07:00:00.000Z",
+      "home_team": "圣塔克莱拉U23",
+      "away_team": "利亚拿U23",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.020",
+              "handicap": "0.5",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165565",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T18:00:00.000Z",
+      "home_team": "沙士菲",
+      "away_team": "迈阿密国际",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.020",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151175",
+      "league_name": "葡萄牙联赛U23",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "雷克斯欧斯U23",
+      "away_team": "马里迪莫U23",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.090",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.770",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165563",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "比雷亚雷亚尔",
+      "away_team": "多特蒙德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.770",
+              "handicap": "0",
+              "away_odds": "1.050",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8146799",
+      "league_name": "马耳他超级联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "施利马流浪者",
+      "away_team": "拜基卡拉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.750",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8146795",
+      "league_name": "马耳他超级联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "纳克萨尔雄狮",
+      "away_team": "塔希恩",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.870",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.830",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8165567",
+      "league_name": "奇幻赛事",
+      "match_time": "2025-09-16T20:00:00.000Z",
+      "home_team": "纳什维尔",
+      "away_team": "富明尼斯RJ",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.970",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151219",
+      "league_name": "突尼斯甲组联赛",
+      "match_time": "2025-09-16T10:30:00.000Z",
+      "home_team": "艾斯柏兰斯",
+      "away_team": "迈特莱维",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.830",
+              "handicap": "2",
+              "away_odds": "0.930",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151211",
+      "league_name": "突尼斯甲组联赛",
+      "match_time": "2025-09-16T10:30:00.000Z",
+      "home_team": "沙希尔",
+      "away_team": "凯鲁万",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151191",
+      "league_name": "葡萄牙联赛U23",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "维赛拉U23",
+      "away_team": "费马利卡奥U23",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.880",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.940",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151187",
+      "league_name": "葡萄牙联赛U23",
+      "match_time": "2025-09-16T10:00:00.000Z",
+      "home_team": "里奥阿维U23",
+      "away_team": "维塞乌U23",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.970",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154563",
+      "league_name": "亚足联冠军联赛二",
+      "match_time": "2025-09-16T14:15:00.000Z",
+      "home_team": "胡森伊尔比德",
+      "away_team": "沙巴罕",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154559",
+      "league_name": "亚足联冠军联赛二",
+      "match_time": "2025-09-16T09:45:00.000Z",
+      "home_team": "莫亨巴根",
+      "away_team": "阿哈尔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8130559",
+      "league_name": "亚足联冠军精英联赛",
+      "match_time": "2025-09-16T14:15:00.000Z",
+      "home_team": "希拉尔",
+      "away_team": "杜海勒",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.830",
+              "handicap": "1.5 / 2",
+              "away_odds": "0.990",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153417",
+      "league_name": "欧洲青年联赛U19",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "毕尔巴鄂竞技U19",
+      "away_team": "阿森纳U19",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.870",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8130549",
+      "league_name": "亚足联冠军精英联赛",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "沙巴柏阿尔艾利杜拜",
+      "away_team": "泰拉克托",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.840",
+              "handicap": "0.5",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151223",
+      "league_name": "突尼斯甲组联赛",
+      "match_time": "2025-09-16T10:30:00.000Z",
+      "home_team": "奥林皮奎贝加",
+      "away_team": "史塔德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.910",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161567",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T08:30:00.000Z",
+      "home_team": "克勒克卡莱",
+      "away_team": "马尼沙",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.700",
+              "handicap": "0.5",
+              "away_odds": "1.000",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161583",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "Kestel Cilekspor",
+      "away_team": "费迪耶斯堡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.750",
+              "handicap": "0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161579",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "贝科兹伊沙克利",
+      "away_team": "卡拉卡比亦",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.800",
+              "handicap": "0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161559",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T08:00:00.000Z",
+      "home_team": "安卡拉德米士邦",
+      "away_team": "宗古尔达克",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.830",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.870",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161575",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T12:00:00.000Z",
+      "home_team": "Izmir Coruhlu",
+      "away_team": "厄斯帕尔塔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.770",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161571",
+      "league_name": "土耳其杯",
+      "match_time": "2025-09-16T11:00:00.000Z",
+      "home_team": "轮胎2021",
+      "away_team": "博德鲁姆士邦",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.790",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.910",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154603",
+      "league_name": "埃及乙组联赛B",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "戴亚蒙德",
+      "away_team": "诺高莫",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154575",
+      "league_name": "埃及乙组联赛B",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "萨奇亚多坎",
+      "away_team": "萨母斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.750",
+              "handicap": "0.5",
+              "away_odds": "0.950",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8163641",
+      "league_name": "埃及乙组联赛B",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "谭姆亚",
+      "away_team": "贝尼迈扎尔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.650",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.050",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116595",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "PSV埃因霍温",
+      "away_team": "圣吉罗斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5",
+              "away_odds": "0.990",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154607",
+      "league_name": "埃及乙组联赛B",
+      "match_time": "2025-09-16T09:00:00.000Z",
+      "home_team": "葛赫瑞雅特西平",
+      "away_team": "埃及保险",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116611",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "毕尔巴鄂竞技",
+      "away_team": "阿森纳",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.890",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.000",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8153401",
+      "league_name": "加拿大锦标赛",
+      "match_time": "2025-09-16T22:00:00.000Z",
+      "home_team": "温哥华白帽",
+      "away_team": "霍格",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.930",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.890",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116627",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "皇家马德里",
+      "away_team": "马赛",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "1.5",
+              "away_odds": "0.890",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116643",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "本菲卡",
+      "away_team": "卡拉巴克",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.810",
+              "handicap": "1.5 / 2",
+              "away_odds": "1.080",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8166397",
+      "league_name": "厄瓜多尔乙组联赛-附加赛",
+      "match_time": "2025-09-16T16:30:00.000Z",
+      "home_team": "昆巴亚",
+      "away_team": "七月二十二",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.760",
+              "handicap": "0.5",
+              "away_odds": "1.000",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116659",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "尤文图斯",
+      "away_team": "多特蒙德",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.890",
+              "handicap": "0.5",
+              "away_odds": "1.000",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151855",
+      "league_name": "哥伦比亚杯",
+      "match_time": "2025-09-16T21:10:00.000Z",
+      "home_team": "米伦拿列奥",
+      "away_team": "依维加杜",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.040",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.780",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8116675",
+      "league_name": "欧洲冠军联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "托特纳姆热刺",
+      "away_team": "比雷亚雷亚尔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.910",
+              "handicap": "0.5",
+              "away_odds": "0.980",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127191",
+      "league_name": "巴西乙组联赛",
+      "match_time": "2025-09-16T18:30:00.000Z",
+      "home_team": "戈亚尼恩斯",
+      "away_team": "阿瓦伊SC",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.040",
+              "handicap": "0.5",
+              "away_odds": "0.840",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8130467",
+      "league_name": "欧洲冠军联赛-特别投注",
+      "match_time": "2025-09-16T12:45:00.000Z",
+      "home_team": "主场",
+      "away_team": "客场",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.970",
+              "handicap": "4.5",
+              "away_odds": "0.910",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139899",
+      "league_name": "德国丙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "斯科维夫",
+      "away_team": "杜伊斯堡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.920",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.940",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151293",
+      "league_name": "亚足联冠军精英联赛",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "町田泽维亚",
+      "away_team": "首尔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "1",
+              "away_odds": "1.040",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139895",
+      "league_name": "德国丙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "赛瑞贝肯",
+      "away_team": "乌尔姆",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.010",
+              "handicap": "0.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151303",
+      "league_name": "亚足联冠军精英联赛",
+      "match_time": "2025-09-16T06:00:00.000Z",
+      "home_team": "江原",
+      "away_team": "上海申花",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.020",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151313",
+      "league_name": "亚足联冠军精英联赛",
+      "match_time": "2025-09-16T08:15:00.000Z",
+      "home_team": "武里南联",
+      "away_team": "柔佛达罗塔晋",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.770",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.050",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151439",
+      "league_name": "德国西部联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "多蒙特青年队",
+      "away_team": "古特斯劳"
+    },
+    {
+      "match_id_on_site": "8151163",
+      "league_name": "约旦甲组联赛",
+      "match_time": "2025-09-16T10:00:00.000Z",
+      "home_team": "伊蒂哈德兰姆沙",
+      "away_team": "卡法松",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.640",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.120",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8114863",
+      "league_name": "南美洲球会杯",
+      "match_time": "2025-09-16T20:30:00.000Z",
+      "home_team": "拉鲁斯",
+      "away_team": "富明尼斯RJ",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.790",
+              "handicap": "0",
+              "away_odds": "1.030",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150935",
+      "league_name": "丹麦丁组联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "埃斯比约II队",
+      "away_team": "霍森斯II队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.830",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.930",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8114837",
+      "league_name": "南美自由杯",
+      "match_time": "2025-09-16T18:00:00.000Z",
+      "home_team": "沙士菲",
+      "away_team": "竞赛会",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.080",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.810",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127201",
+      "league_name": "巴西乙组联赛",
+      "match_time": "2025-09-16T20:35:00.000Z",
+      "home_team": "乔沛高恩斯SC",
+      "away_team": "帕拉尼恩斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.990",
+              "handicap": "0",
+              "away_odds": "0.890",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151167",
+      "league_name": "约旦甲组联赛",
+      "match_time": "2025-09-16T10:00:00.000Z",
+      "home_team": "赫希弥亚",
+      "away_team": "沙巴柏阿卡巴",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.010",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8159421",
+      "league_name": "丹麦杯",
+      "match_time": "2025-09-16T12:30:00.000Z",
+      "home_team": "哈维德夫",
+      "away_team": "桑德捷斯基",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0.5",
+              "away_odds": "0.810",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127639",
+      "league_name": "哥伦比亚甲组联赛",
+      "match_time": "2025-09-16T19:00:00.000Z",
+      "home_team": "卡利阿美利加",
+      "away_team": "布卡拉曼加体育会",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.810",
+              "handicap": "0 / 0.5",
+              "away_odds": "1.070",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151447",
+      "league_name": "德国西部联赛",
+      "match_time": "2025-09-16T13:30:00.000Z",
+      "home_team": "威登布拉克",
+      "away_team": "波鸿青年队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.830",
+              "handicap": "0",
+              "away_odds": "0.930",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150831",
+      "league_name": "阿根廷后备联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "甘拿斯亚(后备)",
+      "away_team": "罗沙里奧中央(后备)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.940",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150827",
+      "league_name": "阿根廷后备联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "纽维尔旧生(后备)",
+      "away_team": "学生队(后备)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.800",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161399",
+      "league_name": "玻利维亚甲组联赛",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "圣安东尼奥布鲁布鲁",
+      "away_team": "欧里恩特",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.100",
+              "handicap": "1",
+              "away_odds": "0.600",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8150835",
+      "league_name": "阿根廷后备联赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "防卫者(后备)",
+      "away_team": "小保加(后备)",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.820",
+              "handicap": "1",
+              "away_odds": "0.940",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8154685",
+      "league_name": "秘鲁甲组联赛",
+      "match_time": "2025-09-16T16:00:00.000Z",
+      "home_team": "AD塔尔马",
+      "away_team": "UTC卡加马卡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.660",
+              "handicap": "0.5 / 1",
+              "away_odds": "1.100",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151171",
+      "league_name": "约旦甲组联赛",
+      "match_time": "2025-09-16T10:00:00.000Z",
+      "home_team": "杰拉什",
+      "away_team": "莫哈耶尔萨尔汉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.700",
+              "handicap": "0.5",
+              "away_odds": "1.060",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151119",
+      "league_name": "危地马拉全国联赛",
+      "match_time": "2025-09-16T21:00:00.000Z",
+      "home_team": "齐奥内斯交流会",
+      "away_team": "马拉卡达高",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.740",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151103",
+      "league_name": "危地马拉全国联赛",
+      "match_time": "2025-09-16T17:00:00.000Z",
+      "home_team": "科万英佩尔",
+      "away_team": "夏拉祖",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.860",
+              "handicap": "0.5",
+              "away_odds": "0.840",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8136313",
+      "league_name": "英格兰联赛杯",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "水晶宫",
+      "away_team": "米尔沃尔",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.080",
+              "handicap": "1 / 1.5",
+              "away_odds": "0.810",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8136309",
+      "league_name": "英格兰联赛杯",
+      "match_time": "2025-09-16T15:00:00.000Z",
+      "home_team": "布伦特福德",
+      "away_team": "阿斯顿维拉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.060",
+              "handicap": "0",
+              "away_odds": "0.830",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127015",
+      "league_name": "英格兰联赛锦标赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "米尔顿凯恩斯",
+      "away_team": "西汉姆联U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "0.5",
+              "away_odds": "0.860",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161407",
+      "league_name": "玻利维亚甲组联赛",
+      "match_time": "2025-09-16T20:00:00.000Z",
+      "home_team": "皇家奥鲁罗",
+      "away_team": "欧若拉",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.850",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.850",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127005",
+      "league_name": "英格兰联赛锦标赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "艾斯特城",
+      "away_team": "卡迪夫城",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0.5",
+              "away_odds": "0.870",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8161403",
+      "league_name": "玻利维亚甲组联赛",
+      "match_time": "2025-09-16T17:30:00.000Z",
+      "home_team": "皇家托马亚波",
+      "away_team": "葛布莉蒙泰罗",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.950",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.750",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8126995",
+      "league_name": "英格兰联赛锦标赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "布莱克浦",
+      "away_team": "贝罗",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "1.000",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.820",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8126985",
+      "league_name": "英格兰联赛锦标赛",
+      "match_time": "2025-09-16T14:00:00.000Z",
+      "home_team": "温布尔登",
+      "away_team": "水晶宫U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.910",
+              "handicap": "1",
+              "away_odds": "0.910",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139891",
+      "league_name": "德国丙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "SC维尔",
+      "away_team": "亚琛",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.870",
+              "handicap": "0.5",
+              "away_odds": "0.990",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139887",
+      "league_name": "德国丙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "维多利科隆",
+      "away_team": "霍芬海姆青年队",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.960",
+              "handicap": "0 / 0.5",
+              "away_odds": "0.900",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8139883",
+      "league_name": "德国丙组联赛",
+      "match_time": "2025-09-16T13:00:00.000Z",
+      "home_team": "韦恩威斯巴登",
+      "away_team": "雷根斯堡",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.980",
+              "handicap": "0.5",
+              "away_odds": "0.880",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8127025",
+      "league_name": "英格兰联赛锦标赛",
+      "match_time": "2025-09-16T14:45:00.000Z",
+      "home_team": "克拉雷镇",
+      "away_team": "阿斯顿维拉U21",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.900",
+              "handicap": "0.5 / 1",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match_id_on_site": "8151397",
+      "league_name": "哥斯达黎加甲组联赛",
+      "match_time": "2025-09-16T22:00:00.000Z",
+      "home_team": "阿拉伦斯",
+      "away_team": "珊卡洛斯",
+      "all_odds_details": [
+        {
+          "company_name": "Crown",
+          "odds_type": "亚盘",
+          "odds_history": [
+            {
+              "home_odds": "0.780",
+              "handicap": "1",
+              "away_odds": "0.920",
+              "change_time": "2025-09-16 17:10:32"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比赛数据 - 过滤无效盘口 (V20) - 短暂的纯前端警报</title>
+    <style>
+    /* =======================================================
+    * CSS 变量定义 (保持不变)
+    ========================================================*/
+    :root {
+        --primary-color: #3498db;
+        --primary-hover-color: #2980b9;
+        --strong-alert-bg: #ffe6e6; /* 保留用于异常提醒背景 */
+        --strong-alert-border: #e74c3c; /* 保留用于异常提醒边框 */
+        --card-bg: #ffffff;
+        --body-bg: #f4f6f9; /* 默认的页面背景色 */
+        --text-color: #333;
+        --text-secondary-color: #666;
+        --border-color: #e0e0e0;
+        
+        /* 新增：临界警报卡片颜色 */
+        --critical-card-bg: #fdf2f2; /* 浅一点的粉色，与strong-alert区分 */
+        --critical-card-border: #e80000; /* 显眼的红色边框 */
+        --critical-text-color: #e80000; /* 用于文字的红色 */
+
+        /* 新增：临界警报时 body 的背景色 */
+        --critical-alert-body-bg: #fde8e8; /* 整个页面偏红的背景 */
+    }
+
+    /* =======================================================
+    * 基础样式 (保持不变)
+    ========================================================*/
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        margin: 0;
+        background-color: var(--body-bg); /* 默认背景色 */
+        color: var(--text-color);
+        transition: background-color 0.5s ease; /* 过渡效果 */
+    }
+    
+    /* 当 body 带有 critical-page-alert 类时，改变背景色 (保持不变) */
+    body.critical-page-alert {
+        background-color: var(--critical-alert-body-bg); /* 警报时页面背景色 */
+    }
+
+    .container { max-width: 1600px; margin: 0 auto; padding: 20px; }
+    h1 { color: #2c3e50; border-bottom: 22px solid var(--primary-color); padding-bottom: 10px; margin-bottom: 20px; }
+    .controls { margin-bottom: 20px; padding: 15px; background-color: #ecf0f1; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .controls label { font-weight: bold; color: #34495e; }
+    .controls input[type="number"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100px; }
+    .controls button { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; background-color: var(--primary-color); color: white; font-weight: bold; }
+    .controls button:hover { background-color: var(--primary-hover-color); }
+    
+    #search-input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 220px; transition: border-color 0.3s, box-shadow 0.3s; }
+    #search-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2); outline: none; }
+    #update-status { margin-left: auto; font-size: 0.9em; color: var(--text-secondary-color); font-style: italic; }
+    .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #ddd; }
+    .tab-button { padding: 10px 20px; cursor: pointer; border: 1px solid #ddd; border-bottom: none; background-color: #f2f2f2; margin-right: -1px; border-top-left-radius: 8px; border-top-right-radius: 8px; transition: background-color 0.3s ease; }
+    .tab-button.active { background-color: var(--card-bg); border-color: #ddd; border-bottom-color: var(--card-bg); color: var(--primary-color); font-weight: bold; position: relative; top: 1px; }
+    .tab-button:hover:not(.active) { background-color: #e0e0e0; }
+    .tab-button span {
+        display: inline-block;
+        background-color: #bdc3c7; /* 默认背景色 */
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 12px; /* 圆角 */
+        font-size: 0.85em;
+        margin-left: 8px;
+        font-weight: bold;
+        min-width: 12px;
+        text-align: center;
+        vertical-align: middle;
+        line-height: normal;
+        transition: background-color 0.3s ease;
+    }
+    .tab-button.active span {
+        background-color: var(--primary-color); /* 激活状态下的背景色 */
+    }
+    .tab-content { padding-top: 20px; }
+    #matches-container, #alert-matches-container, #favorite-matches-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .match-card { border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); background-color: var(--card-bg); transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease; display: flex; flex-direction: column; }
+    .match-card:hover { transform: translateY(-4px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+    .card-main-content { padding: 12px; flex-grow: 1; }
+    .match-card.strong-alert { background-color: var(--strong-alert-bg); border-color: var(--strong-alert-border); } 
+    
+    /* =======================================================
+    * 新增：临界警报卡片样式 (更显眼，保持不变)
+    ========================================================*/
+    .match-card.critical-alert-card {
+        background-color: var(--critical-card-bg); /* 新的浅红背景色 */
+        border: 2px solid var(--critical-card-border); /* 更粗更红的边框 */
+        animation: pulse-red 1.2s infinite alternate; /* 闪烁效果，速度略慢 */
+    }
+    @keyframes pulse-red {
+        from { box-shadow: 0 0 8px rgba(232, 0, 0, 0.5); } /* 更强的光晕效果 */
+        to { box-shadow: 0 0 18px rgba(232, 0, 0, 0.9); } /* 更强的光晕效果 */
+    }
+    /* ======================================================== */
+
+    .match-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; gap: 10px; }
+    .match-main-info { display: flex; flex-direction: column; flex-grow: 1; }
+    .match-title { font-size: 1.1em; font-weight: bold; color: #333; margin-bottom: 4px; }
+    .match-meta-info { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .league-name, .match-time { font-size: 0.8em; color: var(--text-secondary-color); }
+    .card-actions { display: flex; align-items: center; gap: 8px; }
+    .favorite-button { background: none; border: none; cursor: pointer; font-size: 1.5em; color: #ccc; transition: color 0.2s; padding: 0; line-height: 1; }
+    .favorite-button.active { color: #f39c12; }
+    .delete-button { background: none; border: none; cursor: pointer; font-size: 1.3em; color: #ccc; transition: color 0.2s; padding: 0; line-height: 1; margin-bottom: 2px; }
+    .delete-button:hover { color: #e74c3c; }
+    .primary-summaries-container { padding: 5px 0; display: flex; flex-direction: column; gap: 5px; }
+    .data-header-row { display: grid; gap: 8px; padding: 5px 8px; font-size: 0.75em; font-weight: bold; color: #555; border-bottom: 2px solid #e0e0e0; margin-bottom: 5px; }
+    .data-header-row > div { text-align: center; }
+    .data-header-row > .header-label-left { text-align: left; }
+    /* Updated grid-template-columns to accommodate input fields slightly */
+    .provider-header-row { grid-template-columns: 2fr 2fr 0.8fr 1fr 1fr 1fr 0.7fr; }
+    .provider-summary-row { 
+        display: grid; 
+        align-items: center; 
+        gap: 8px; 
+        font-size: 0.8em; 
+        padding: 8px; 
+        background-color: #fdfdfd; 
+        border: 1px solid #f0f0f0; 
+        border-radius: 5px; 
+        grid-template-columns: 2fr 2fr 0.8fr 1fr 1fr 1fr 0.7fr; 
+    }
+    .provider-summary-row > div { text-align: center; }
+    .odds-column {
+        display: flex;
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center;
+        line-height: 1.3; 
+        gap: 1px;
+    }
+    .odds-column .odds-label {
+        font-size: 0.9em;
+        color: var(--text-secondary-color);
+    }
+    .odds-column .handicap-text {
+        color: #2c3e50; 
+        font-weight: bold;
+    }
+    /* Style for red handicap text */
+    .odds-column .handicap-text.critical-handicap {
+        color: var(--critical-text-color);
+    }
+
+    /* New styles for the inline input fields group */
+    .odds-input-group {
+        display: flex;
+        align-items: baseline; /* Align text and input baseline */
+        justify-content: center;
+        /* gap: 2px; /* Small gap between value and input */ 
+    }
+    .odds-input-group span {
+        white-space: nowrap; /* Prevent original odds value from wrapping */
+    }
+    .odds-input-group input {
+        width: 45px; /* Adjust width as needed */
+        padding: 1px 3px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 0.8em;
+        text-align: center;
+        margin-left: 2px; /* 微调，让输入框紧跟着赔率 */
+    }
+    /* Style for the displayed difference */
+    .odds-input-group .diff-value {
+        margin-left: 5px; /* Space between input and diff */
+        font-size: 0.8em;
+        font-weight: bold;
+        color: var(--critical-text-color); /* Red color for difference */
+    }
+
+    .match-footer { text-align: center; padding: 12px; border-top: 1px solid #f0f0f0; }
+    .toggle-handicap-analysis { background-color: var(--primary-color); color: white; width: 100%; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: background-color 0.3s ease; }
+    .toggle-handicap-analysis:hover { background-color: var(--primary-hover-color); }
+    .handicap-groups-container { margin-top: 15px; border-top: 1px dashed #ccc; overflow: hidden; max-height: 0; transition: max-height 0.5s ease-out, padding-top 0.5s ease-out, margin-top 0.5s ease-out; padding-top: 0; }
+    .handicap-groups-container.expanded { max-height: 2000px; padding-top: 15px; } /* 确保 max-height 足够大 */
+    .handicap-header-row { grid-template-columns: 1.5fr 1.2fr 1.2fr 0.6fr 1.1fr 1.1fr 1.1fr 0.7fr; }
+    .handicap-summary-row { 
+        display: grid; 
+        align-items: center; 
+        gap: 8px; 
+        font-size: 0.85em; 
+        padding: 8px; 
+        background-color: #f9f9f9; 
+        border: 1px solid #eee; 
+        border-radius: 5px; 
+        margin-bottom: 5px; 
+        text-align: center; /* Add this to ensure content is centered in grid cells */
+        grid-template-columns: 1.5fr 1.2fr 1.2fr 0.6fr 1.1fr 1.1fr 1.1fr 0.7fr;
+    }
+    .handicap-summary-row > div { text-align: center; }
+    .handicap-summary-label { font-weight: bold; font-size: 1.05em; color: #2c3e50; text-align: left; }
+    /* Style for red handicap summary label */
+    .handicap-summary-label.critical-handicap {
+        color: var(--critical-text-color);
+    }
+
+    .detail-link { background-color: #2ecc71; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.9em; transition: background-color 0.2s ease; }
+    .detail-link:hover { background-color: #27ae60; }
+    /* 以下是新的颜色规则，用于赔率变化 */
+    .odds-value.increase { color: #c0392b; font-weight: bold; } /* 变大为红色 */
+    .odds-value.decrease { color: #1e8449; font-weight: bold; } /* 变小为绿色 */
+    .odds-value.no-change { color: var(--text-color); } /* 无变化保持默认或设置为次要颜色 */
+
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+    .modal-content { background-color: #fefefe; margin: 8% auto; padding: 25px; border: 1px solid #888; width: 85%; max-width: 900px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); position: relative; }
+    .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; position: absolute; right: 20px; top: 15px; }
+    .modal-close:hover, .modal-close:focus { color: black; text-decoration: none; cursor: pointer; }
+    .modal-title { font-size: 1.5em; margin-bottom: 20px; color: #34495e; }
+    #modalHandicapText { margin-top:-15px; margin-bottom:15px; font-weight:normal; color:#555; font-size:1.1em; }
+    .odds-table { width: 100%; border-collapse: collapse; } .odds-table th, .odds-table td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 0.9em; } .odds-table th { background-color: #f2f2f2; color: #333; }
+    .status-button { padding:5px 10px;border-radius:5px;color:white;font-size:.8em;border:none;min-width:40px;text-align:center; } .status-即 { background-color: red; } .status-早 { background-color: green; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>足球比赛赔率数据</h1>
+
+        <!-- ==================== HTML 控件修改 ==================== -->
+        <div class="controls">
+            <label for="fluctuation-count">波动次数:</label> <input type="number" id="fluctuation-count" placeholder="只填此项" step="1" min="0">
+            <label for="target-value">目标值:</label> <input type="number" id="target-value" placeholder="只填此项" step="0.01">
+            <button id="apply-settings">应用设置</button>
+            <input type="search" id="search-input" placeholder="按球队或联赛搜索...">
+            <span id="update-status"></span>
+        </div>
+        <!-- ======================================================== -->
+
+        <div class="tabs">
+            <button id="all-matches-tab" class="tab-button active" onclick="showTab('all')">
+                所有比赛 <span id="all-matches-count"></span>
+            </button>
+            <button id="alert-matches-tab" class="tab-button" onclick="showTab('alert')">
+                异常提醒 <span id="alert-matches-count"></span>
+            </button>
+            <button id="favorite-matches-tab" class="tab-button" onclick="showTab('favorite')">
+                我的收藏 <span id="favorite-matches-count"></span>
+            </button>
+            </button>
+            <!-- 新增的清理缓存按钮 -->
+            <button id="clean-favorites-button" class="tab-button">清理收藏</button>
+        </div>
+        <div id="all-matches-content" class="tab-content"><div id="matches-container"></div></div>
+        <div id="alert-matches-content" class="tab-content" style="display:none;"><div id="alert-matches-container"></div></div>
+        <div id="favorite-matches-content" class="tab-content" style="display:none;"><div id="favorite-matches-container"></div></div>
+    </div>
+    <div id="handicapDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">盘口详情 - <span id="modalMatchTitle"></span></h2>
+            <h3 id="modalHandicapText"></h3>
+            <div>
+                <table class="odds-table">
+                    <thead><tr><th>公司</th><th>时间</th><th>比分</th><th>主队赔率</th><th>客队赔率</th><th>变化时间</th><th>状态</th></tr></thead>
+                    <tbody id="modalOddsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<audio id="alertSound" src="duang.mp3" preload="auto"></audio>
+<script>
+    // 定义盘口映射，放在所有代码块（包括 DOMContentLoaded）之前，使其在整个脚本中可用
+    const handicapMap = {
+        "四球": "4",
+        "三球半/四球": "3.5/4",
+        "三球半": "3.5",
+        "三球/三球半": "3/3.5",
+        "三球": "3",
+        "两球半/三球": "2.5/3",
+        "两球半": "2.5",
+        "两球/两球半": "2/2.5",
+        "两球": "2",
+        "球半/两球": "1.5/2",
+        "球半": "1.5",
+        "一球/球半": "1/1.5",
+        "一球": "1",
+        "半球/一球": "0.5/1",
+        "半球": "0.5",
+        "平手/半球": "0/0.5",
+        "平手": "0",
+        "受让平手/半球": "-0/0.5",
+        "受让半球": "-0.5",
+        "受让半球/一球": "-0.5/1",
+        "受让一球": "-1",
+        "受让一球/球半": "-1/1.5",
+        "受让球半": "-1.5",
+        "受让球半/两球": "-1.5/2",
+        "受让两球": "-2",
+        "受让两球/两球半": "-2/2.5",
+        "受让两球半": "-2.5",
+        "受让两球半/三球": "-2.5/3",
+        "受让三球": "-3",
+        "受让三球/三球半": "-3/3.5",
+        "受让三球半": "-3.5",
+        "受让三球半/四球": "-3.5/4",
+        "受让四球": "-4"
+    };
+
+    // 新增一个辅助函数用于转换盘口名
+    const convertHandicapToNumber = (handicapText) => {
+        return handicapMap[handicapText] || handicapText; // 如果找不到映射，返回原文本
+    };
+
+    // 辅助函数：将 "MM-DD HH:MM" 格式的时间字符串转换为 Date 对象
+    // 并在转换时推断年份，以匹配比赛的年份（或前一年）
+    function parseDateTimeWithYear(timeStr, baseDateObj) { // 更名为 baseDateObj，明确是作为基准的日期对象
+        if (!timeStr || !baseDateObj) return null;
+
+        const timeParts = timeStr.match(/(\d{1,2})-(\d{1,2})\s(\d{1,2}):(\d{1,2})/);
+        if (!timeParts) return null;
+
+        const month = parseInt(timeParts[1], 10);
+        const day = parseInt(timeParts[2], 10);
+        const hour = parseInt(timeParts[3], 10);
+        const minute = parseInt(timeParts[4], 10);
+
+        let year = baseDateObj.getFullYear();
+        const baseMonth = baseDateObj.getMonth() + 1; // JS月份是0-11，需要+1
+
+        // 核心年份推断逻辑，确保历史记录的年份正确
+        // 比如比赛是2023年1月1日，但历史记录中出现12月15日，那这个12月15日应该是2022年的
+        // 或者比赛是2023年12月31日，历史记录中出现1月15日，那这个1月15日应该是2023年的（早期的赔率）
+        // 假设赔率记录不会跨越超过两年，大多数是在比赛当年或前一年几个月内
+        let recordDate = new Date(year, month - 1, day, hour, minute);
+
+        // 如果记录月份显著晚于基准月份，且基准月份在年初，则记录可能是去年
+        // 如：基准日 2023-01-15，记录 09-10，则 09-10 可能是 2022-09-10
+        if (month > baseMonth && baseMonth < 3) { // 比赛日期在年初 (Jan/Feb)，记录日期在年中/年末
+            recordDate.setFullYear(year - 1);
+        } 
+        
+        // 如果记录月份显著早于基准月份，且基准月份在年末，则记录可能是今年
+        // 如：基准日 2023-10-15，记录 01-10，则 01-10 可能是 2023-01-10
+        else if (month < baseMonth && baseMonth > 9) { // 比赛日期在年末 (Oct/Nov/Dec)，记录日期在年初/年中
+            // 保持当前年份，这是合理情况
+        }
+
+        // 一个兜底的检查：如果推断出的日期在比赛日期之后很远（比如几天），
+        // 并且推断的年份是比赛的年份，那么这个推断的年份可能错了，应该减一年
+        const twoDaysInMs = 2 * 24 * 60 * 60 * 1000;
+        if (recordDate.getTime() > baseDateObj.getTime() + twoDaysInMs && recordDate.getFullYear() === baseDateObj.getFullYear()) {
+             recordDate.setFullYear(recordDate.getFullYear() - 1);
+        }
+        
+        return recordDate;
+    }
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const containers = { all: document.getElementById('matches-container'), alert: document.getElementById('alert-matches-container'), favorite: document.getElementById('favorite-matches-container') };
+        const tabs = { all: document.getElementById('all-matches-tab'), alert: document.getElementById('alert-matches-tab'), favorite: document.getElementById('favorite-matches-tab') };
+        const contents = { all: document.getElementById('all-matches-content'), alert: document.getElementById('alert-matches-content'), favorite: document.getElementById('favorite-matches-content') };
+        const applySettingsButton = document.getElementById('apply-settings');
+        const searchInput = document.getElementById('search-input');
+        const modal = document.getElementById('handicapDetailModal');
+        const updateStatusEl = document.getElementById('update-status');
+        const bodyElement = document.body; // 获取 body 元素
+
+        const cleanFavoritesButton = document.getElementById('clean-favorites-button');
+        
+        // --- 用于存储和恢复用户输入值的对象 ---
+        let userInputs = JSON.parse(localStorage.getItem('userOddsInputs') || '{}');
+        function saveUserInputs() {
+            localStorage.setItem('userOddsInputs', JSON.stringify(userInputs));
+        }
+        // ----------------------------------------------------
+
+        // --- 用于存储上一次 "即时盘" 赔率的对象，用于计算差值 ---
+        let previousLatestOdds = JSON.parse(localStorage.getItem('previousLatestOdds') || '{}');
+        function savePreviousLatestOdds() {
+            localStorage.setItem('previousLatestOdds', JSON.stringify(previousLatestOdds));
+        }
+        // ----------------------------------------------------------------
+
+        // --- 存储触发红色差值提醒的比赛ID ---
+        let criticalAlertMatchIds = new Set();
+        // --- 新增：用于管理body背景警报的定时器ID ---
+        let bodyAlertTimeoutId = null;
+        // ----------------------------------------------------------
+
+        // 全局变量，用于存储所有比赛的展开状态
+        const expandedMatchIds = new Set(JSON.parse(localStorage.getItem('expandedMatchIds') || '[]')); 
+
+        let currentTargetValue = NaN; 
+        let currentFluctuationCount = NaN; 
+        let currentSearchTerm = '';
+        let activeTab = 'all';
+
+        // Helper function to persist expanded state
+        function saveExpandedState() {
+            localStorage.setItem('expandedMatchIds', JSON.stringify(Array.from(expandedMatchIds)));
+        }
+
+        applySettingsButton.addEventListener('click', () => {
+            const targetValueInput = document.getElementById('target-value').value;
+            const fluctuationCountInput = document.getElementById('fluctuation-count').value;
+
+            currentTargetValue = targetValueInput ? parseFloat(targetValueInput) : NaN;
+            currentFluctuationCount = fluctuationCountInput ? parseInt(fluctuationCountInput, 10) : NaN;
+
+            if (window.scrapedData) { 
+                processAllData(window.scrapedData); 
+                refreshUI();
+            }
+        });
+
+        cleanFavoritesButton.addEventListener('click', () => {
+            favoritesManager.clean();
+        });
+
+        searchInput.addEventListener('input', () => {
+            currentSearchTerm = searchInput.value;
+            refreshUI(); 
+        });
+
+        // 修改showTab函数，使其与全局activeTab变量同步
+        window.showTab = function(tabName) {
+            if (activeTab === tabName) return; // 如果已经是当前标签，则不执行任何操作
+
+            // 移除当前活动标签的样式并隐藏内容
+            tabs[activeTab].classList.remove('active');
+            contents[activeTab].style.display = 'none';
+
+            // 更新活动标签
+            activeTab = tabName;
+
+            // 添加新活动标签的样式并显示内容
+            tabs[activeTab].classList.add('active');
+            contents[activeTab].style.display = 'block';
+
+            // 切换标签时，清空临界警报并立即移除body警报类
+            criticalAlertMatchIds.clear(); 
+            if (bodyAlertTimeoutId) { // 如果有正在进行的定时器，清除它
+                clearTimeout(bodyAlertTimeoutId);
+                bodyAlertTimeoutId = null;
+            }
+            bodyElement.classList.remove('critical-page-alert'); // 立即移除类
+
+            refreshUI(); // 切换标签时刷新UI
+        };
+        
+        modal.querySelector('.modal-close').addEventListener('click', () => modal.style.display = 'none');
+        window.addEventListener('click', (event) => { if (event.target === modal) modal.style.display = 'none'; });
+        
+        // --- 核心修改：调整赔率颜色判断逻辑 ---
+        const getOddsTargetColorClass = (v, target) => { // 用于主页卡片的绿红判断（大于等于目标值红色，小于绿色）
+            const n = parseFloat(v);
+            if (isNaN(n) || isNaN(target)) return ''; 
+            if (n >= target) return 'red'; // 改为大于等于目标值是红色
+            if (n < target) return 'green'; // 小于目标值是绿色
+            return ''; 
+        };
+
+        const getChangeAmountClass = v => { 
+            const n=parseFloat(v); 
+            if(isNaN(n) || n === 0) return 'no-change'; 
+            if(n>0) return 'change-positive'; // 变化量为正（增大）
+            if(n<0) return 'change-negative'; // 变化量为负（减小）
+            return 'no-change'; 
+        };
+
+        // --- 新增函数：用于详细列表中的赔率对比颜色判断（变大红，变小绿） ---
+        const getOddsComparisonColorClass = (currentValue, previousValue) => {
+            const currentNum = parseFloat(currentValue);
+            const previousNum = parseFloat(previousValue);
+
+            if (isNaN(currentNum) || isNaN(previousNum)) {
+                return ''; // 无法比较
+            }
+            if (currentNum > previousNum) {
+                return 'increase'; // 变大
+            }
+            if (currentNum < previousNum) {
+                return 'decrease'; // 变小
+            }
+            return 'no-change'; // 没有变化
+        };
+        // ------------------------------------------------------------------
+        
+        const favoritesManager = { 
+            get:()=>JSON.parse(localStorage.getItem('favoriteMatches')||'[]'),
+            add:id=>{const f=favoritesManager.get();if(!f.includes(id)){f.push(id);localStorage.setItem('favoriteMatches',JSON.stringify(f));favoritesManager.updateButtons();refreshUI();}},
+            remove:id=>{let f=favoritesManager.get().filter(i=>i!==id);localStorage.setItem('favoriteMatches',JSON.stringify(f));favoritesManager.updateButtons();refreshUI();},
+            isFavorite:id=>favoritesManager.get().includes(id),
+            updateButtons:()=>document.querySelectorAll('.favorite-button').forEach(b=>{const id=b.dataset.matchId;b.classList.toggle('active',favoritesManager.isFavorite(id));b.textContent=favoritesManager.isFavorite(id)?'★':'☆';}), 
+            
+            clean:function()  
+            {
+                if (!window.scrapedData){
+                    alert('数据尚未加载，无法清理收藏。');
+                    return;
+                }
+                const currentFavorites = this.get();
+                const validMatchIds = new Set(window.scrapedData.map(match => match.match_id_on_site));
+                let cleanedFavorites = [];
+                let removedCount = 0;
+                currentFavorites.forEach(favId => {
+                    if (validMatchIds.has(favId)) {
+                        cleanedFavorites.push(favId);
+                    } else {
+                        removedCount++;
+                    }
+                });
+                if (removedCount > 0) {
+                    localStorage.setItem('favoriteMatches', JSON.stringify(cleanedFavorites));
+                    this.updateButtons();
+                    refreshUI(); // 清理后刷新UI
+                    alert(`已清理 ${removedCount} 个已过期的收藏比赛。`);
+                    console.log(`清理收藏完成，移除了 ${removedCount} 个无效收藏。`);
+                } else {
+                    alert('没有发现过期的收藏比赛。');
+                }
+            }
+        };
+        const deletionManager = { _deleted: new Set(), add: function(id) { this._deleted.add(id); }, isDeleted: function(id) { return this._deleted.has(id); } };
+        
+        function refreshUI() {
+            renderActiveTab();
+            updateTabCounts();
+            // updateBodyAlertState() 会在 renderActiveTab 完成后，通过 updatePreviousLatestOddsFromRenderedData 触发
+            // 如果在 renderActiveTab 内部调用可能会在 criticalAlertMatchIds 尚未完全计算时触发
+        }
+
+        // --- 核心修改：更新 body 元素的警报状态，实现短暂闪烁 ---
+        function updateBodyAlertState() {
+            if (criticalAlertMatchIds.size > 0 && activeTab === 'favorite') { // 只有在收藏页且有警报时才触发
+                // 如果已经有定时器在运行，先清除它
+                if (bodyAlertTimeoutId) {
+                    clearTimeout(bodyAlertTimeoutId);
+                    bodyAlertTimeoutId = null;
+                }
+                
+                // 添加警报类
+                bodyElement.classList.add('critical-page-alert');
+                // ==========================================================
+                // ★★★ 在这里添加播放提示音的代码 ★★★
+                if (alertSound) {
+                    // 尝试播放声音。注意：浏览器可能会限制自动播放，但用户交互后通常可以。
+                    // 对于Electron应用，通常没有自动播放的限制。
+                    alertSound.play().catch(error => {
+                        console.warn("播放提示音失败:", error);
+                        // 如果因为用户没有交互而无法播放，可以在控制台提醒
+                    });
+                }
+                // ===================================
+                                // ==========================================================
+
+                // 设置定时器，在3秒后移除警报类
+                bodyAlertTimeoutId = setTimeout(() => {
+                    bodyElement.classList.remove('critical-page-alert');
+                    bodyAlertTimeoutId = null; // 清除定时器ID
+                }, 3000); // 3000毫秒 = 3秒
+            } else {
+                // 如果没有警报，或者不在收藏页，确保移除警报类
+                if (bodyAlertTimeoutId) {
+                    clearTimeout(bodyAlertTimeoutId);
+                    bodyAlertTimeoutId = null;
+                }
+                bodyElement.classList.remove('critical-page-alert');
+            }
+        }
+        // -------------------------------------------------------------
+
+        function updateTabCounts() {
+            if (!window.processedData) return;
+            const allData = window.processedData;
+            
+            const allCount = allData.filter(m => !deletionManager.isDeleted(m.match_id_on_site)).length;
+            const alertCount = allData.filter(m => !deletionManager.isDeleted(m.match_id_on_site) && m.isAlertMatch).length;
+            const favoriteCount = favoritesManager.get().filter(id => !deletionManager.isDeleted(id)).length;
+            
+            document.getElementById('all-matches-count').innerText = `(${allCount})`;
+            document.getElementById('alert-matches-count').innerText = `(${alertCount})`;
+            document.getElementById('favorite-matches-count').innerText = `(${favoriteCount})`;
+        }
+
+        function processAllData(matchesData) {
+            matchesData.forEach(match => {
+                let matchShouldBeAlerted = false; 
+
+                // 将 match_time 转换为 Date 对象，用于后续的年份推断
+                const matchEffectiveDate = new Date(match.match_time);
+
+                match.all_odds_details.forEach(detail => {
+                    if (!detail.odds_history || detail.odds_history.length === 0) {
+                        detail.provider_stats = { initial_home_odds: '-', initial_away_odds: '-', initial_handicap: '-', latest_home_odds: '-', latest_away_odds: '-', latest_handicap: '-', change_count: 0, home_odds_change_amount: '-', max_fluctuation_value: '-', relative_fluctuation_value: '-' };
+                        return;
+                    }
+
+                    // --- 核心修正：强制排序 odds_history 确保顺序正确 ---
+                    // 拷贝一份数组，避免直接修改原始数据影响其他逻辑
+                    const sortedHistory = [...detail.odds_history];
+                    sortedHistory.sort((a, b) => {
+                        const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                        const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+                        
+                        if (!dateA || isNaN(dateA.getTime())) return 1; // 无效日期排在后面
+                        if (!dateB || isNaN(dateB.getTime())) return -1; // 无效日期排在后面
+
+                        return dateB.getTime() - dateA.getTime(); // 时间倒序 (最新在前)
+                    });
+
+                    // 确定“即时盘”（最新的）和“初盘”（最老的）
+                    const latestRecord = sortedHistory[0];
+                    const initialRecord = sortedHistory[sortedHistory.length - 1];
+
+                    // 确保 initialRecord 和 latestRecord 存在
+                    if (!initialRecord || !latestRecord) {
+                         detail.provider_stats = { initial_home_odds: '-', initial_away_odds: '-', initial_handicap: '-', latest_home_odds: '-', latest_away_odds: '-', latest_handicap: '-', change_count: 0, home_odds_change_amount: '-', max_fluctuation_value: '-', relative_fluctuation_value: '-' };
+                         return;
+                    }
+
+                    const initialHomeOddsNum = parseFloat(initialRecord.home_odds);
+                    const latestHomeOddsNum = parseFloat(latestRecord.home_odds);
+                    const change_count = sortedHistory.length - 1; // 变化次数是总记录数-1
+
+                    if (!matchShouldBeAlerted) { 
+                        const targetValueConditionMet = !isNaN(currentTargetValue) && !isNaN(latestHomeOddsNum) && latestHomeOddsNum >= currentTargetValue;
+                        const fluctuationConditionMet = !isNaN(currentFluctuationCount) && change_count >= currentFluctuationCount;
+
+                        if (!isNaN(currentTargetValue) && !isNaN(currentFluctuationCount)) { 
+                            if (targetValueConditionMet && fluctuationConditionMet) {
+                                matchShouldBeAlerted = true;
+                            }
+                        } else if (!isNaN(currentTargetValue)) { 
+                            if (targetValueConditionMet) {
+                                matchShouldBeAlerted = true;
+                            }
+                        } else if (!isNaN(currentFluctuationCount)) { 
+                            if (fluctuationConditionMet) {
+                                matchShouldBeAlerted = true;
+                            }
+                        }
+                    }
+
+                    const home_odds_change_amount = (!isNaN(initialHomeOddsNum) && !isNaN(latestHomeOddsNum)) ? (latestHomeOddsNum - initialHomeOddsNum).toFixed(3) : '-';
+                    let maxFluctVal = initialHomeOddsNum; // 从初盘开始计算波动
+                    if (!isNaN(initialHomeOddsNum)) {
+                        let maxFluctDiff = 0;
+                        sortedHistory.forEach(h => { // 遍历已排序的历史记录
+                            const c = parseFloat(h.home_odds);
+                            if (!isNaN(c)) {
+                                const chg = Math.abs(c - initialHomeOddsNum);
+                                if (chg > maxFluctDiff) { maxFluctDiff = chg; maxFluctVal = c; }
+                            }
+                        });
+                    }
+                    const max_fluctuation_value = !isNaN(maxFluctVal) ? maxFluctVal.toFixed(3) : '-';
+                    const parsedMaxFluct = parseFloat(max_fluctuation_value);
+                    const relative_fluctuation_value = (!isNaN(latestHomeOddsNum) && !isNaN(parsedMaxFluct)) ? (latestHomeOddsNum - parsedMaxFluct).toFixed(3) : '-';
+                    
+                    detail.provider_stats = { 
+                        initial_home_odds: initialRecord.home_odds, initial_away_odds: initialRecord.away_odds,
+                        initial_handicap: initialRecord.handicap, latest_home_odds: latestRecord.home_odds,
+                        latest_away_odds: latestRecord.away_odds, latest_handicap: latestRecord.handicap, 
+                        change_count, home_odds_change_amount, max_fluctuation_value, relative_fluctuation_value 
+                    };
+                });
+                
+                match.isAlertMatch = matchShouldBeAlerted; 
+                // 如果比赛是我的收藏中的，则取消其异常提醒状态
+                if (favoritesManager.isFavorite(match.match_id_on_site)) {
+                    match.isAlertMatch = false;
+                }
+                
+                const historyByHandicap = {};
+                match.all_odds_details.forEach(d => {
+                    if (d.odds_history) d.odds_history.forEach(h => {
+                        if (!h.handicap || h.handicap.includes(':')) return; 
+                        if (!historyByHandicap[h.handicap]) historyByHandicap[h.handicap] = [];
+                        historyByHandicap[h.handicap].push({ ...h, company_name: d.company_name });
+                    });
+                });
+
+                // 对每个盘口聚合进行再次处理，以确保“初盘”和“即时盘”的逻辑一致
+                match.handicapAnalysis = Object.entries(historyByHandicap).map(([handicap, historyGroup]) => {
+                    if (!historyGroup || historyGroup.length === 0) {
+                        return { handicap, history: historyGroup, stats: { initial_home_odds: '-', initial_away_odds: '-', latest_home_odds: '-', latest_away_odds: '-', change_count: 0, home_odds_change_amount: '-', max_fluctuation_value: '-', relative_fluctuation_value: '-' } };
+                    }
+                    
+                    // --- 核心修正：强制排序 historyGroup 确保顺序正确 ---
+                    const sortedGroupHistory = [...historyGroup];
+                    sortedGroupHistory.sort((a, b) => {
+                        const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                        const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+
+                        if (!dateA || isNaN(dateA.getTime())) return 1;
+                        if (!dateB || isNaN(dateB.getTime())) return -1;
+
+                        return dateB.getTime() - dateA.getTime(); // 时间倒序 (最新在前)
+                    });
+
+                    const latestGroupRecord = sortedGroupHistory[0]; // 最新的记录
+                    const initialGroupRecord = sortedGroupHistory[sortedGroupHistory.length - 1]; // 最老的记录
+
+                    if (!initialGroupRecord || !latestGroupRecord) {
+                         return { handicap, history: historyGroup, stats: { initial_home_odds: '-', initial_away_odds: '-', latest_home_odds: '-', latest_away_odds: '-', change_count: 0, home_odds_change_amount: '-', max_fluctuation_value: '-', relative_fluctuation_value: '-' } };
+                    }
+
+                    const iHO = parseFloat(initialGroupRecord.home_odds);
+                    const lHO = parseFloat(latestGroupRecord.home_odds);
+                    const c_c = sortedGroupHistory.length - 1; // 变化次数
+                    const h_o_c_a = (!isNaN(iHO) && !isNaN(lHO)) ? (lHO-iHO).toFixed(3) : '-';
+                    let maxFV = iHO;
+                    if(!isNaN(iHO)){ let maxFD = 0; sortedGroupHistory.forEach(h => { const cur = parseFloat(h.home_odds); if(!isNaN(cur)){ const ch = Math.abs(cur - iHO); if (ch > maxFD) { maxFD = ch; maxFV = cur; } /* 确保这里使用 sortedGroupHistory */ } }); }
+                    const m_f_v = !isNaN(maxFV) ? maxFV.toFixed(3) : '-';
+                    const pMax = parseFloat(m_f_v);
+                    const r_f_v = (!isNaN(lHO) && !isNaN(pMax)) ? (lHO-pMax).toFixed(3) : '-';
+                    return { handicap, history: sortedGroupHistory, stats: { initial_home_odds: initialGroupRecord.home_odds, initial_away_odds: initialGroupRecord.away_odds, latest_home_odds: latestGroupRecord.home_odds, latest_away_odds: latestGroupRecord.away_odds, change_count: c_c, home_odds_change_amount: h_o_c_a, max_fluctuation_value: m_f_v, relative_fluctuation_value: r_f_v } };
+                }).filter(analysis => analysis.history && analysis.history.length > 0); // 过滤掉没有历史记录的analysis
+            });
+            window.processedData = matchesData;
+        }
+        
+        function renderActiveTab() { 
+            if(!window.processedData)return; 
+            let data = [...window.processedData]; 
+            const container = containers[activeTab]; 
+            let options = { filter: null, sortBy: 'time' }; 
+            
+            if (activeTab === 'alert') { 
+                options.filter = m => m.isAlertMatch; 
+            } else if (activeTab === 'favorite') { 
+                const favoriteIDs = favoritesManager.get(); 
+                options.filter = m => favoriteIDs.includes(m.match_id_on_site); 
+            } 
+            
+            // 清空 criticalAlertMatchIds，在每次渲染前重新评估
+            criticalAlertMatchIds.clear(); 
+            // 在渲染之前预处理数据，检查哪些比赛触发了临界警报
+            if (activeTab === 'favorite') {
+                data.forEach(match => {
+                    if (favoritesManager.isFavorite(match.match_id_on_site)) {
+                        let matchTriggeredCriticalAlert = false;
+                        
+                        // 检查 all_odds_details 中的主盘口数据
+                        match.all_odds_details.forEach(detail => {
+                            const s = detail.provider_stats;
+                            if (s && s.latest_handicap) {
+                                // 定义 homeKey 和 awayKey
+                                const homeKey = `${match.match_id_on_site}_${s.latest_handicap}_home`;
+                                const awayKey = `${match.match_id_on_site}_${s.latest_handicap}_away`;
+                                
+                                const userHomeValue = userInputs[homeKey] ? parseFloat(userInputs[homeKey]) : NaN;
+                                const userAwayValue = userInputs[awayKey] ? parseFloat(userInputs[awayKey]) : NaN;
+                                const currentHomeOdds = parseFloat(s.latest_home_odds);
+                                const currentAwayOdds = parseFloat(s.latest_away_odds);
+                                const prevHomeOdds = parseFloat(previousLatestOdds[homeKey]);
+                                const prevAwayOdds = parseFloat(previousLatestOdds[awayKey]);
+
+                                if (!isNaN(currentHomeOdds) && !isNaN(prevHomeOdds) && !isNaN(userHomeValue)) {
+                                    if (currentHomeOdds > prevHomeOdds) { // 如果赔率比上次增大了
+                                        matchTriggeredCriticalAlert = true;
+                                    }
+                                }
+                                if (!isNaN(currentAwayOdds) && !isNaN(prevAwayOdds) && !isNaN(userAwayValue)) {
+                                    if (currentAwayOdds > prevAwayOdds) { // 如果赔率比上次增大了
+                                        matchTriggeredCriticalAlert = true;
+                                    }
+                                }
+                            }
+                        });
+
+                        // 检查 handicapAnalysis 中的聚合盘口数据
+                        match.handicapAnalysis.forEach(analysis => {
+                            const s = analysis.stats;
+                            const hText = analysis.handicap; // 原始文字盘口
+                            
+                             if (s && hText) { // 确保有统计数据和盘口文字
+                                // 定义 homeKey 和 awayKey
+                                const homeKey = `${match.match_id_on_site}_${hText}_home`;
+                                const awayKey = `${match.match_id_on_site}_${hText}_away`;
+                                
+                                const userHomeValue = userInputs[homeKey] ? parseFloat(userInputs[homeKey]) : NaN;
+                                const userAwayValue = userInputs[awayKey] ? parseFloat(userInputs[awayKey]) : NaN;
+                                const currentHomeOdds = parseFloat(s.latest_home_odds);
+                                const currentAwayOdds = parseFloat(s.latest_away_odds);
+                                const prevHomeOdds = parseFloat(previousLatestOdds[homeKey]);
+                                const prevAwayOdds = parseFloat(previousLatestOdds[awayKey]);
+
+                                if (!isNaN(currentHomeOdds) && !isNaN(prevHomeOdds) && !isNaN(userHomeValue)) {
+                                    if (currentHomeOdds > prevHomeOdds) { // 如果赔率比上次增大了
+                                        matchTriggeredCriticalAlert = true;
+                                    }
+                                }
+                                if (!isNaN(currentAwayOdds) && !isNaN(prevAwayOdds) && !isNaN(userAwayValue)) {
+                                    if (currentAwayOdds > prevAwayOdds) { // 如果赔率比上次增大了
+                                        matchTriggeredCriticalAlert = true;
+                                    }
+                                }
+                            }
+                        });
+                        if (matchTriggeredCriticalAlert) {
+                            criticalAlertMatchIds.add(match.match_id_on_site);
+                        }
+                    }
+                });
+            }
+
+            renderMatches(data, container, options); 
+            // 在渲染完成并附加监听器之后，更新 previousLatestOdds 和 body 警报状态
+            updatePreviousLatestOddsFromRenderedData();
+            updateBodyAlertState(); // 在所有数据处理和渲染完成后，最终更新body警报状态
+        }
+
+        // --- 新增函数：在每次渲染后更新 previousLatestOdds
+        function updatePreviousLatestOddsFromRenderedData() {
+            if (!window.processedData) return;
+
+            const newPreviousLatestOdds = {};
+            // criticalAlertMatchIds 在 renderActiveTab 中已经清空并重新计算，这里不再清空
+
+            window.processedData.forEach(match => {
+                // let matchTriggeredCriticalAlert = false; // 此标记应在 renderActiveTab 中处理
+
+                if (favoritesManager.isFavorite(match.match_id_on_site)) { // 只处理收藏的比赛
+                    match.all_odds_details.forEach(detail => {
+                        const s = detail.provider_stats;
+                        if (s && s.latest_handicap) {
+                            const homeKey = `${match.match_id_on_site}_${s.latest_handicap}_home`;
+                            const awayKey = `${match.match_id_on_site}_${s.latest_handicap}_away`;
+                            
+                            // 实际的 diff 检查逻辑在 renderMatches 里，这里只为下次更新准备 previousLatestOdds
+                            newPreviousLatestOdds[homeKey] = s.latest_home_odds;
+                            newPreviousLatestOdds[awayKey] = s.latest_away_odds;
+                        }
+                    });
+
+                    match.handicapAnalysis.forEach(analysis => {
+                        const s = analysis.stats;
+                        const h = analysis.handicap;
+                        if (s && h) { // 确保有统计数据和盘口文字
+                            const homeKey = `${match.match_id_on_site}_${h}_home`;
+                            const awayKey = `${match.match_id_on_site}_${h}_away`;
+                            
+                            // 实际的 diff 检查逻辑在 renderMatches 里，这里只为下次更新准备 previousLatestOdds
+                            newPreviousLatestOdds[homeKey] = s.latest_home_odds;
+                            newPreviousLatestOdds[awayKey] = s.latest_away_odds;
+                        }
+                    });
+                }
+            });
+
+            // 合并新的历史赔率到全局 previousLatestOdds，并保存
+            previousLatestOdds = { ...previousLatestOdds, ...newPreviousLatestOdds };
+            savePreviousLatestOdds();
+        }
+        // -------------------------------------------------------------
+        
+        function renderMatches(matchesData, container, options) {
+            let matchesToRender = matchesData.filter(m => !deletionManager.isDeleted(m.match_id_on_site));
+            const searchTerm = currentSearchTerm.toLowerCase().trim();
+            if (searchTerm) { matchesToRender = matchesToRender.filter(m => m.home_team.toLowerCase().includes(searchTerm) || m.away_team.toLowerCase().includes(searchTerm) || m.league_name.toLowerCase().includes(searchTerm)); }
+            if (options.filter) { matchesToRender = matchesToRender.filter(options.filter); }
+            matchesToRender.sort((a, b) => new Date(a.match_time) - new Date(b.match_time));
+            
+            container.innerHTML = ''; // 清空容器
+            const fragment = document.createDocumentFragment();
+            const providerHeaderHtml = `<div class="data-header-row provider-header-row"><div>初盘</div><div>即时盘</div><div>变动</div><div>H赔变动</div><div>波动最大</div><div>较波动值</div><div>详情</div></div>`;
+            const handicapHeaderHtml = `<div class="data-header-row handicap-header-row"><div class="header-label-left">盘口聚合</div><div>初盘</div><div>即时盘</div><div>变动</div><div>H赔变动</div><div>波动最大</div><div>较波动值</div><div>详情</div></div>`;
+            
+            matchesToRender.forEach(match => {
+                try {
+                    const matchId = match.match_id_on_site; // 获取 matchId
+                    const matchCard = document.createElement('div');
+                    matchCard.className = 'match-card';
+                    // 根据是否为异常提醒或临界警报添加类
+                    if (match.isAlertMatch) {
+                        matchCard.classList.add('strong-alert');
+                    }
+                    if (criticalAlertMatchIds.has(matchId)) {
+                        matchCard.classList.add('critical-alert-card'); // 添加新的临界警报类
+                    }
+                    
+                    const dateObj = new Date(match.match_time);
+                    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+                    const day = String(dateObj.getDate()).padStart(2, '0');
+                    const hours = String(dateObj.getHours()).padStart(2, '0');
+                    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+                    const displayTime = `${month}-${day} ${hours}:${minutes}`;
+                    
+                    matchCard.innerHTML = `<div class="card-main-content"><div class="match-header"><div class="match-main-info"><div class="match-title">${match.home_team} vs ${match.away_team}</div><div class="match-meta-info"><span class="league-name">${match.league_name}</span> <span class="match-time">${displayTime}</span></div></div><div class="card-actions"><button class="favorite-button" data-match-id="${matchId}">☆</button><button class="delete-button" data-match-id="${matchId}">❌</button></div></div><div class="primary-summaries-container"></div><div class="handicap-groups-container"></div></div><div class="match-footer"><button class="toggle-handicap-analysis">展开盘口分析 ∨</button></div>`;
+                    
+                    const primarySummariesContainer = matchCard.querySelector('.primary-summaries-container');
+                    let primaryHandicap = null; // 用于存储主要盘口的文字名
+                   
+                    if (primarySummariesContainer) {
+                        const primaryDetails = match.all_odds_details.filter(d => d.sub_type && (d.sub_type.includes('单盘') || d.sub_type.includes('默认')));
+                        const detailsToShow = primaryDetails.length > 0 ? primaryDetails : match.all_odds_details.slice(0, 1);
+                        
+                        // 确保 detailsToShow 至少有一个对象，即使是空的，以避免后续解构问题
+                        if (detailsToShow.length === 0) {
+                            primarySummariesContainer.innerHTML = `<p style="text-align:center;color:#888;padding:10px 0;">无主要盘口数据</p>`;
+                        } else {
+                            primarySummariesContainer.innerHTML = providerHeaderHtml;
+                            detailsToShow.forEach(detail => {
+                                const { provider_stats: s } = detail;
+
+                                if (!s || !s.latest_handicap) { // 添加对provider_stats及其关键字段的检查
+                                    console.warn(`比赛 ${matchId} 缺少提供商统计数据或盘口信息`, detail);
+                                    return; // 跳过此 detail，继续下一个
+                                }
+                                
+                                primaryHandicap = s.latest_handicap; // 保持存储文字名
+                                
+                                const correspondingAnalysis = match.handicapAnalysis.find(a => a.handicap === s.latest_handicap);
+                                const displayStats = { ...s };
+                                if (correspondingAnalysis) {
+                                    const specificStats = correspondingAnalysis.stats;
+                                    displayStats.change_count = specificStats.change_count; displayStats.home_odds_change_amount = specificStats.home_odds_change_amount; displayStats.max_fluctuation_value = specificStats.max_fluctuation_value; displayStats.relative_fluctuation_value = specificStats.relative_fluctuation_value;
+                                }
+
+                                const colorClassInitial = getOddsTargetColorClass(s.initial_home_odds, currentTargetValue);
+                                const colorClassLatest = getOddsTargetColorClass(s.latest_home_odds, currentTargetValue);
+                                
+                                // 判断盘口名是否需要变红的初始状态
+                                let handicapTextClasses = ['handicap-text']; 
+
+                                // 获取数字盘口名，用于显示
+                                const initialNumericHandicap = convertHandicapToNumber(s.initial_handicap);
+                                const latestNumericHandicap = convertHandicapToNumber(s.latest_handicap);
+
+                                // 只有在“我的收藏”标签页中才显示输入框和执行差值检查
+                                let latestHomeOddsContent;
+                                let latestAwayOddsContent;
+
+                                if (activeTab === 'favorite') {
+                                    // 确保这些 key 在循环内部正确定义
+                                    const homeKey = `${matchId}_${s.latest_handicap}_home`;
+                                    const awayKey = `${matchId}_${s.latest_handicap}_away`; 
+                                    
+                                    const userHomeValue = userInputs[homeKey] ? parseFloat(userInputs[homeKey]) : NaN;
+                                    const userAwayValue = userInputs[awayKey] ? parseFloat(userInputs[awayKey]) : NaN; 
+                                    const currentHomeOdds = parseFloat(s.latest_home_odds);
+                                    const currentAwayOdds = parseFloat(s.latest_away_odds);
+                                    const prevHomeOdds = parseFloat(previousLatestOdds[homeKey]);
+                                    const prevAwayOdds = parseFloat(previousLatestOdds[awayKey]); 
+
+                                    let homeDiffHtml = '';
+                                    let awayDiffHtml = '';
+                                    let currentHandicapNeedsRed = false; // 标记当前盘口是否需要变红
+
+
+                                    // 主队赔率差值计算与显示
+                                    if (!isNaN(currentHomeOdds) && !isNaN(prevHomeOdds) && !isNaN(userHomeValue)) {
+                                        if (currentHomeOdds > prevHomeOdds) { // 赔率比上次增大了
+                                            const diff = parseFloat(userHomeValue) - currentHomeOdds;
+                                            homeDiffHtml = `<span class="diff-value">(${diff.toFixed(3)})</span>`;
+                                            currentHandicapNeedsRed = true;
+                                        }
+                                    }
+
+                                    // 客队赔率差值计算与显示
+                                    if (!isNaN(currentAwayOdds) && !isNaN(prevAwayOdds) && !isNaN(parseFloat(userAwayValue))) {
+                                        if (currentAwayOdds > prevAwayOdds) { // 赔率比上次增大了
+                                            const diff = parseFloat(userAwayValue) - currentAwayOdds;
+                                            awayDiffHtml = `<span class="diff-value">(${diff.toFixed(3)})</span>`;
+                                            currentHandicapNeedsRed = true;
+                                        }
+                                    }
+
+                                    if (currentHandicapNeedsRed) {
+                                        handicapTextClasses.push('critical-handicap'); // 将盘口名也变红
+                                    }
+                                    const actualHandicapTextClass = handicapTextClasses.join(' ');
+
+
+                                    latestHomeOddsContent = `
+                                        <div class="odds-input-group">
+                                            <span class="${colorClassLatest}">${s.latest_home_odds}</span>
+                                            <input type="text" value="${isNaN(userHomeValue) ? '' : userHomeValue}" placeholder="输入"
+                                                data-match-id="${matchId}" data-handicap="${s.latest_handicap}" data-team="home">
+                                            ${homeDiffHtml}
+                                        </div>`;
+                                    latestAwayOddsContent = `
+                                        <div class="odds-input-group">
+                                            <span class="${colorClassLatest}">${s.latest_away_odds}</span>
+                                            <input type="text" value="${isNaN(userAwayValue) ? '' : userAwayValue}" placeholder="输入"
+                                                data-match-id="${matchId}" data-handicap="${s.latest_handicap}" data-team="away">
+                                            ${awayDiffHtml}
+                                        </div>`;
+                                    
+                                    const summaryRow = document.createElement('div');
+                                    summaryRow.className = 'provider-summary-row';
+                                    summaryRow.innerHTML = `<div class="odds-column"><span class="odds-label">初:</span><span class="${colorClassInitial}">${s.initial_home_odds}</span><span class="${actualHandicapTextClass}">${initialNumericHandicap}</span><span>${s.initial_away_odds}</span></div><div class="odds-column"><span class="odds-label">即:</span>${latestHomeOddsContent}<span class="${actualHandicapTextClass}">${latestNumericHandicap}</span>${latestAwayOddsContent}</div><div>${displayStats.change_count}次</div><div><span class="${getChangeAmountClass(displayStats.home_odds_change_amount)}">${displayStats.home_odds_change_amount}</span></div><div><span class="${getOddsTargetColorClass(displayStats.max_fluctuation_value, currentTargetValue)}">${displayStats.max_fluctuation_value}</span></div><div><span class="${getChangeAmountClass(displayStats.relative_fluctuation_value)}">${displayStats.relative_fluctuation_value}</span></div><button class="detail-link" data-match-id="${matchId}" data-handicap="${s.latest_handicap}">详</button>`; // <-- 显示数字盘口
+                                    primarySummariesContainer.appendChild(summaryRow);
+
+                                } else { // 非收藏标签页的正常显示逻辑
+                                    latestHomeOddsContent = `<span class="${colorClassLatest}">${s.latest_home_odds}</span>`;
+                                    latestAwayOddsContent = `<span class="${colorClassLatest}">${s.latest_away_odds}</span>`;
+
+                                    const summaryRow = document.createElement('div');
+                                    summaryRow.className = 'provider-summary-row';
+                                    summaryRow.innerHTML = `<div class="odds-column"><span class="odds-label">初:</span><span class="${colorClassInitial}">${s.initial_home_odds}</span><span class="handicap-text">${initialNumericHandicap}</span><span>${s.initial_away_odds}</span></div><div class="odds-column"><span class="odds-label">即:</span>${latestHomeOddsContent}<span class="handicap-text">${latestNumericHandicap}</span>${latestAwayOddsContent}</div><div>${displayStats.change_count}次</div><div><span class="${getChangeAmountClass(displayStats.home_odds_change_amount)}">${displayStats.home_odds_change_amount}</span></div><div><span class="${getOddsTargetColorClass(displayStats.max_fluctuation_value, currentTargetValue)}">${displayStats.max_fluctuation_value}</span></div><div><span class="${getChangeAmountClass(displayStats.relative_fluctuation_value)}">${displayStats.relative_fluctuation_value}</span></div><button class="detail-link" data-match-id="${matchId}" data-handicap="${s.latest_handicap}">详</button>`; // <-- 显示数字盘口
+                                    primarySummariesContainer.appendChild(summaryRow);
+                                }
+                            });
+                        }
+                    }
+
+                    const groupsContainer = matchCard.querySelector('.handicap-groups-container');
+                    const toggleButton = matchCard.querySelector('.toggle-handicap-analysis');
+                    if (groupsContainer && toggleButton) {
+                        if (match.handicapAnalysis && match.handicapAnalysis.length > 0) {
+                            // 过滤掉与 primaryHandicap 相同的文字盘口
+                            const analysisToShow = match.handicapAnalysis.filter(a => a.handicap !== primaryHandicap); 
+                            
+                            if(analysisToShow.length > 0) {
+                                groupsContainer.innerHTML = handicapHeaderHtml;
+                                analysisToShow.forEach(analysis => {
+                                    const { handicap: hText, stats: s } = analysis; // hText 是文字盘口
+
+                                    if (!s || !hText) { // 添加对stats及其关键字段的检查
+                                        console.warn(`比赛 ${matchId} 盘口聚合缺少统计数据或盘口信息`, analysis);
+                                        return; // 跳过此 analysis，继续下一个
+                                    }
+
+                                    const initialOddsVerticalHtml = `<div class="odds-column"><span class="odds-label">初:</span><span class="${getOddsTargetColorClass(s.initial_home_odds, currentTargetValue)}">${s.initial_home_odds}</span><span>${s.initial_away_odds}</span></div>`;
+                                    
+                                    let latestHomeOddsContent;
+                                    let latestAwayOddsContent;
+                                    
+                                    let handicapLabelClasses = ['handicap-summary-label'];
+
+                                    // 获取数字盘口名，用于显示
+                                    const numericHandicap = convertHandicapToNumber(hText); // <--- 转换在这里
+
+                                    // 只有在“我的收藏”标签页中才显示输入框
+                                    if (activeTab === 'favorite') {
+                                        // 确保这些 key 在循环内部正确定义
+                                        const homeKey = `${matchId}_${hText}_home`;
+                                        const awayKey = `${matchId}_${hText}_away`; 
+                                        
+                                        const userHomeValue = userInputs[homeKey] ? parseFloat(userInputs[homeKey]) : NaN;
+                                        const userAwayValue = userInputs[awayKey] ? parseFloat(userInputs[awayKey]) : NaN; 
+                                        const currentHomeOdds = parseFloat(s.latest_home_odds);
+                                        const currentAwayOdds = parseFloat(s.latest_away_odds);
+                                        const prevHomeOdds = parseFloat(previousLatestOdds[homeKey]);
+                                        const prevAwayOdds = parseFloat(previousLatestOdds[awayKey]); 
+
+                                        let homeDiffHtml = '';
+                                        let awayDiffHtml = '';
+                                        let currentHandicapNeedsRed = false; 
+
+                                        // 主队赔率差值计算与显示
+                                        if (!isNaN(currentHomeOdds) && !isNaN(prevHomeOdds) && !isNaN(userHomeValue)) {
+                                            if (currentHomeOdds > prevHomeOdds) { // 赔率比上次增大了
+                                                const diff = parseFloat(userHomeValue) - currentHomeOdds;
+                                                homeDiffHtml = `<span class="diff-value">(${diff.toFixed(3)})</span>`;
+                                                currentHandicapNeedsRed = true;
+                                            }
+                                        }
+
+                                        // 客队赔率差值计算与显示
+                                        if (!isNaN(currentAwayOdds) && !isNaN(prevAwayOdds) && !isNaN(parseFloat(userAwayValue))) {
+                                            if (currentAwayOdds > prevAwayOdds) { // 赔率比上次增大了
+                                                const diff = parseFloat(userAwayValue) - currentAwayOdds;
+                                                awayDiffHtml = `<span class="diff-value">(${diff.toFixed(3)})</span>`;
+                                                currentHandicapNeedsRed = true;
+                                            }
+                                        }
+
+                                        if (currentHandicapNeedsRed) {
+                                            handicapLabelClasses.push('critical-handicap'); // 将盘口名也变红
+                                        }
+                                        const actualHandicapLabelClass = handicapLabelClasses.join(' ');
+
+
+                                        latestHomeOddsContent = `
+                                            <div class="odds-input-group">
+                                                <span class="${getOddsTargetColorClass(s.latest_home_odds, currentTargetValue)}">${s.latest_home_odds}</span>
+                                                <input type="text" value="${isNaN(userHomeValue) ? '' : userHomeValue}" placeholder="输入"
+                                                    data-match-id="${matchId}" data-handicap="${hText}" data-team="home">
+                                                ${homeDiffHtml}
+                                            </div>`;
+                                        latestAwayOddsContent = `
+                                            <div class="odds-input-group">
+                                                <span class="${getOddsTargetColorClass(s.latest_away_odds, currentTargetValue)}">${s.latest_away_odds}</span>
+                                                <input type="text" value="${isNaN(userAwayValue) ? '' : userAwayValue}" placeholder="输入"
+                                                    data-match-id="${matchId}" data-handicap="${hText}" data-team="away">
+                                                ${awayDiffHtml}
+                                            </div>`;
+                                        
+                                        const groupRow = document.createElement('div');
+                                        groupRow.className = 'handicap-summary-row';
+                                        groupRow.innerHTML = `<div class="${actualHandicapLabelClass}">${numericHandicap}</div>${initialOddsVerticalHtml}<div class="odds-column"><span class="odds-label">即:</span>${latestHomeOddsContent}${latestAwayOddsContent}</div><div>${s.change_count}次</div><div><span class="${getChangeAmountClass(s.home_odds_change_amount)}">${s.home_odds_change_amount}</span></div><div><span class="${getOddsTargetColorClass(s.max_fluctuation_value, currentTargetValue)}">${s.max_fluctuation_value}</span></div><div><span class="${getChangeAmountClass(s.relative_fluctuation_value)}">${s.relative_fluctuation_value}</span></div><button class="detail-link" data-match-id="${matchId}" data-handicap="${hText}">详</button>`; // <-- 显示数字盘口，data-handicap仍用文字名以便查找
+                                        groupsContainer.appendChild(groupRow);
+
+                                    } else { // 非收藏标签页的正常显示逻辑
+                                        latestHomeOddsContent = `<span class="${getOddsTargetColorClass(s.latest_home_odds, currentTargetValue)}">${s.latest_home_odds}</span>`;
+                                        latestAwayOddsContent = `<span class="${getOddsTargetColorClass(s.latest_away_odds, currentTargetValue)}">${s.latest_away_odds}</span>`;
+
+                                        const groupRow = document.createElement('div');
+                                        groupRow.className = 'handicap-summary-row';
+                                        groupRow.innerHTML = `<div class="handicap-summary-label">${numericHandicap}</div>${initialOddsVerticalHtml}<div class="odds-column"><span class="odds-label">即:</span>${latestHomeOddsContent}${latestAwayOddsContent}</div><div>${s.change_count}次</div><div><span class="${getChangeAmountClass(s.home_odds_change_amount)}">${s.home_odds_change_amount}</span></div><div><span class="${getOddsTargetColorClass(s.max_fluctuation_value, currentTargetValue)}">${s.max_fluctuation_value}</span></div><div><span class="${getChangeAmountClass(s.relative_fluctuation_value)}">${s.relative_fluctuation_value}</span></div><button class="detail-link" data-match-id="${matchId}" data-handicap="${hText}">详</button>`; // <-- 显示数字盘口，data-handicap仍用文字名以便查找
+                                        groupsContainer.appendChild(groupRow);
+                                    }
+                                });
+                            } else {
+                                groupsContainer.innerHTML = `<p style="text-align:center;color:#888;padding:10px 0;">该比赛所有盘口已在上方或无额外盘口可供分析</p>`; // 修正此提示语
+                            }
+                        } else {
+                            groupsContainer.innerHTML = `<p style="text-align:center;color:#888;padding:10px 0;">该比赛暂无盘口数据可供分析</p>`;
+                            toggleButton.style.display = 'none';
+                        }
+
+                        // 在渲染时立即根据 expandedMatchIds 恢复状态
+                        if (expandedMatchIds.has(matchId)) {
+                            groupsContainer.classList.add('expanded');
+                            toggleButton.textContent = '收起盘口分析 ∧';
+                        } else {
+                             // 如果没有展开，且没有额外的handicapAnalysis，则隐藏按钮
+                            const analysisToShowElement = groupsContainer.querySelector('.handicap-summary-row');
+                            if (!analysisToShowElement) { // 如果没有找到任何要显示的数据行
+                                toggleButton.style.display = 'none';
+                            }
+                        }
+                    } else if (toggleButton) { // 如果 groupsContainer 不存在但按钮存在
+                        toggleButton.style.display = 'none';
+                    }
+                    fragment.appendChild(matchCard);
+                } catch (error) { 
+                    console.error(`渲染比赛卡片时出错 (ID: ${match.match_id_on_site || '未知'}):`, error); 
+                    // 这里添加一个简单的占位符或错误提示，以防万一
+                    // 在生产环境中，你会希望有更完善的错误UI处理
+                    const errorCard = document.createElement('div');
+                    errorCard.className = 'match-card strong-alert';
+                    errorCard.innerHTML = `<div style="padding: 10px; text-align: center; color: red;">加载比赛 ${match.home_team} vs ${match.away_team} 时出错: ${error.message}</div>`;
+                    fragment.appendChild(errorCard);
+                }
+            });
+            container.appendChild(fragment);
+            attachActionListeners(); // 附加监听器
+            if (activeTab === 'favorite') { // 仅在收藏页附加输入框的监听
+                attachOddsInputListeners();
+            }
+        }
+
+        
+        function attachOddsInputListeners() {
+            document.querySelectorAll('.odds-input-group input[type="text"]').forEach(input => {
+                input.addEventListener('input', (event) => {
+                    const currentInput = event.target;
+                    const matchId = currentInput.dataset.matchId;
+                    const handicap = currentInput.dataset.handicap; // <-- 这里仍然是原始文字盘口名
+                    const team = currentInput.dataset.team;
+                    let value = currentInput.value;
+
+                    // 1. 移除所有非数字和小数点的字符
+                    value = value.replace(/[^0-9.]/g, '');
+
+                    // 2. 确保只有一个小数点
+                    const parts = value.split('.');
+                    if (parts.length > 2) {
+                        value = parts[0] + '.' + parts.slice(1).join('');
+                    }
+                    currentInput.value = value;
+                    
+                    const inputKey = `${matchId}_${handicap}_${team}`;
+
+                    if (currentInput.value !== '') { // 如果当前输入框有值
+                        // 保存当前输入到内存和 localStorage
+                        userInputs[inputKey] = currentInput.value;
+
+                        // 找到同一盘口下的另一个输入框
+                        const oppositeTeam = (team === 'home') ? 'away' : 'home';
+                        const otherInputSelector = `input[type="text"][data-match-id="${matchId}"][data-handicap="${handicap}"][data-team="${oppositeTeam}"]`;
+                        const otherInput = document.querySelector(otherInputSelector);
+                        const otherInputKey = `${matchId}_${handicap}_${oppositeTeam}`;
+
+                        if (otherInput && otherInput !== currentInput) {
+                            otherInput.value = ''; // 清空另一个输入框的值
+                            // 清空内存和 localStorage 中的另一个输入框的值
+                            delete userInputs[otherInputKey]; 
+                        }
+                    } else {
+                        // 如果当前输入框被清空，从内存和 localStorage 中删除其值
+                        delete userInputs[inputKey];
+                    }
+                    saveUserInputs(); // 保存到 localStorage
+                });
+            });
+        }
+
+        function attachActionListeners() { 
+            document.querySelectorAll('.favorite-button').forEach(b=>{
+                b.onclick=e=>{
+                    e.stopPropagation(); // 阻止事件冒泡到卡片本身，避免干扰其他点击事件
+                    const id=e.currentTarget.dataset.matchId;
+                    favoritesManager.isFavorite(id) ? favoritesManager.remove(id) : favoritesManager.add(id);
+
+                    // 即使没有 Electron API，我们也可以在这里尝试发送消息，
+                    // 如果 window.electronAPI 不存在，它只会静默失败。
+                    if (window.electronAPI) {
+                        const ids = favoritesManager.get();
+                        window.electronAPI.send('update-favorites', ids); 
+                    }
+                }
+            }); 
+            favoritesManager.updateButtons(); 
+            document.querySelectorAll('.delete-button').forEach(b => { 
+                b.onclick = e => { 
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const id = e.currentTarget.dataset.matchId; 
+                    if (confirm('确定要隐藏这场比赛吗？\n（此操作在刷新页面前有效）')) { 
+                        deletionManager.add(id); 
+                        refreshUI();
+                    } 
+                }; 
+            }); 
+            document.querySelectorAll('.toggle-handicap-analysis').forEach(b=>{
+                b.onclick=e=>{
+                    e.stopPropagation(); // 阻止事件冒泡
+                    const card=e.currentTarget.closest('.match-card'); 
+                    const c=card.querySelector('.handicap-groups-container');
+                    const matchId = card.querySelector('.favorite-button')?.dataset.matchId;
+
+                    if (c.classList.contains('expanded')) {
+                        c.classList.remove('expanded');
+                        e.currentTarget.textContent='展开盘口分析 ∨';
+                        if (matchId) expandedMatchIds.delete(matchId); // 从集合中移除
+                    } else {
+                        c.classList.add('expanded');
+                        e.currentTarget.textContent='收起盘口分析 ∧';
+                        if (matchId) expandedMatchIds.add(matchId);   // 添加到集合
+                    }
+                    saveExpandedState(); // 每次展开/收起都保存状态
+                }
+            }); 
+            document.querySelectorAll('.detail-link').forEach(l=>{
+                l.onclick=e=>{
+                    e.stopPropagation();
+                    const d=e.currentTarget.dataset;
+                    // data-handicap 传给 showModal 的依然是文字盘口，因为它是用来过滤历史记录的
+                    showModal(d.matchId, d.handicap); 
+                }
+            }); 
+        }
+        
+function showModal(matchId, filterHandicap) { 
+    const modalMatchTitle = document.getElementById('modalMatchTitle');
+    const modalHandicapText = document.getElementById('modalHandicapText');
+    const modalOddsTableBody = document.getElementById('modalOddsTableBody');
+    const match = window.processedData.find(m => m.match_id_on_site === matchId); 
+
+    if (!match) {
+        console.error("未找到匹配的比赛数据进行模态框显示:", matchId);
+        return; 
+    }
+
+    modalMatchTitle.textContent = `${match.home_team} vs ${match.away_team}`; 
+    // 在这里应用转换，只影响显示
+    modalHandicapText.textContent = `盘口: ${convertHandicapToNumber(filterHandicap)}`; 
+    modalOddsTableBody.innerHTML = ''; 
+
+    let combinedHistory = [];
+
+    // 获取比赛的完整年份，用于推断赔率变化时间的年份
+    const matchEffectiveDate = new Date(match.match_time); // 用于 parseDateTimeWithYear 函数
+
+    // 遍历所有公司的赔率详情
+    match.all_odds_details.forEach(detail => {
+        if (Array.isArray(detail.odds_history)) {
+            // filterHandicap 仍然是中文盘口，因为它是用于过滤原始数据的
+            const historyForHandicap = detail.odds_history.filter(h => h.handicap === filterHandicap); 
+            
+            historyForHandicap.forEach(h => {
+                // 使用 h.change_time 来构建 sortable_time 和显示时间
+                const dateObj = parseDateTimeWithYear(h.change_time, matchEffectiveDate);
+                // 确保日期对象有效，否则使用一个兜底值或将该记录过滤掉
+                const fullDateTimeString = (dateObj && !isNaN(dateObj.getTime())) ? dateObj.toISOString() : h.change_time; 
+
+                combinedHistory.push({
+                    ...h,
+                    company_name: detail.company_name,
+                    sortable_time: fullDateTimeString // 存储用于排序的完整日期字符串
+                });
+            });
+        }
+    });
+
+    // 对所有收集到的历史记录进行统一排序，按时间倒序（最新的在最上面）
+    combinedHistory.sort((a, b) => {
+        const dateA = new Date(a.sortable_time);
+        const dateB = new Date(b.sortable_time);
+        
+        // 确保跳过无效日期，并将其放置到列表末尾
+        if (isNaN(dateA.getTime()) && isNaN(dateB.getTime())) return 0; 
+        if (isNaN(dateA.getTime())) return 1; // 无效日期排到后面
+        if (isNaN(dateB.getTime())) return -1; // 无效日期排到后面
+        
+        return dateB.getTime() - dateA.getTime(); // 倒序排序
+    });
+
+    if (combinedHistory.length > 0) { 
+        for (let i = 0; i < combinedHistory.length; i++) {
+            const h = combinedHistory[i];
+            const row = document.createElement('tr'); 
+            
+            const currentHomeOdds = parseFloat(h.home_odds);
+            const currentAwayOdds = parseFloat(h.away_odds);
+
+            // 只有当有更旧的记录可以比较时，才计算并应用颜色
+            let homeOddsColorClass = '';
+            let awayOddsColorClass = '';
+
+            if (i < combinedHistory.length - 1) { // 确保不是最老的记录
+                const nextOlderRecord = combinedHistory[i + 1];
+                const nextOlderHomeOdds = parseFloat(nextOlderRecord.home_odds);
+                const nextOlderAwayOdds = parseFloat(nextOlderRecord.away_odds);
+                
+                if (!isNaN(currentHomeOdds) && !isNaN(nextOlderHomeOdds)) {
+                    homeOddsColorClass = getOddsComparisonColorClass(currentHomeOdds, nextOlderHomeOdds);
+                }
+                if (!isNaN(currentAwayOdds) && !isNaN(nextOlderAwayOdds)) {
+                    awayOddsColorClass = getOddsComparisonColorClass(currentAwayOdds, nextOlderAwayOdds);
+                }
+            }
+            
+            row.innerHTML = `<td>${h.company_name || 'N/A'}</td>` +
+                            // 保持 h.time 字段的显示，但如果 h.change_time 存在，我们更信任它
+                            // 这里可以根据实际需求选择显示 h.time 或 h.change_time
+                            `<td>${h.time || ''}</td>` + 
+                            `<td>${h.score || ''}</td>` +
+                            `<td class="odds-value ${homeOddsColorClass}">${h.home_odds || ''}</td>` +
+                            `<td class="odds-value ${awayOddsColorClass}">${h.away_odds || ''}</td>` +
+                            // 确保这里显示的是 h.change_time，因为它包含了实际的时间
+                            `<td>${h.change_time || ''}</td>` + 
+                            `<td>${h.status ? `<button class="status-button status-${h.status.replace(/\s+/g, '')}">${h.status}</button>` : ''}</td>`; 
+            modalOddsTableBody.appendChild(row);
+        }
+    } else { 
+        modalOddsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#999;">无数据</td></tr>`; 
+    } 
+
+    modal.style.display = 'block'; 
+}
+
+        
+        function handleDataUpdate(apiData) {
+            updateStatusEl.textContent = '数据更新中...';
+            updateStatusEl.style.color = 'orange';
+
+            if (!apiData || !apiData.data || !Array.isArray(apiData.data)) { console.error("收到的数据无效或格式不正确", apiData); return; }
+
+            // 在更新 window.scrapedData 之前，备份当前的 latest_odds 到 previousLatestOdds
+            // 确保只备份收藏列表中的数据，因为只有它们才有输入框和需要监控
+            if (window.scrapedData) {
+                const currentFavorites = favoritesManager.get();
+                window.scrapedData.forEach(match => {
+                    if (currentFavorites.includes(match.match_id_on_site)) {
+                        const matchEffectiveDate = new Date(match.match_time); // 用于 parseDateTimeWithYear 函数
+
+                        match.all_odds_details.forEach(detail => {
+                            if (detail.odds_history && detail.odds_history.length > 0) {
+                                // 备份时需要先排序，以确保拿到真正的最新值
+                                const sortedHistory = [...detail.odds_history];
+                                sortedHistory.sort((a, b) => {
+                                    const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                                    const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+                                    if (!dateA || isNaN(dateA.getTime())) return 1;
+                                    if (!dateB || isNaN(dateB.getTime())) return -1;
+                                    return dateB.getTime() - dateA.getTime(); // 最新在前
+                                });
+                                
+                                const latest = sortedHistory[0]; 
+                                if (latest) {
+                                    const homeKey = `${match.match_id_on_site}_${latest.handicap}_home`;
+                                    const awayKey = `${match.match_id_on_site}_${latest.handicap}_away`;
+                                    previousLatestOdds[homeKey] = latest.home_odds;
+                                    previousLatestOdds[awayKey] = latest.away_odds;
+                                }
+                            }
+                        });
+                        match.handicapAnalysis.forEach(analysis => { 
+                            if (analysis.history && analysis.history.length > 0 && analysis.handicap) { // 确保analysis.handicap存在
+                                // 备份时需要先排序，以确保拿到真正的最新值
+                                const sortedGroupHistory = [...analysis.history];
+                                sortedGroupHistory.sort((a, b) => {
+                                    const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                                    const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+                                    if (!dateA || isNaN(dateA.getTime())) return 1;
+                                    if (!dateB || isNaN(dateB.getTime())) return -1;
+                                    return dateB.getTime() - dateA.getTime(); // 最新在前
+                                });
+
+                                const latest = sortedGroupHistory[0]; 
+                                if (latest) {
+                                    const homeKey = `${match.match_id_on_site}_${analysis.handicap}_home`;
+                                    const awayKey = `${match.match_id_on_site}_${analysis.handicap}_away`;
+                                    previousLatestOdds[homeKey] = latest.home_odds;
+                                    previousLatestOdds[awayKey] = latest.away_odds;
+                                }
+                            }
+                        });
+                    }
+                });
+                savePreviousLatestOdds(); // 保存备份到 localStorage
+            }
+
+
+            window.scrapedData = apiData.data;
+            processAllData(window.scrapedData);
+            refreshUI(); // 主爬虫数据更新需要刷新UI
+            updateStatusEl.textContent = `上次更新: ${new Date().toLocaleTimeString()}`;
+            updateStatusEl.style.color = 'green';
+        }
+
+        function handleFavoriteDataUpdate(patchList) {
+            updateStatusEl.textContent = '收藏数据更新中...';
+            updateStatusEl.style.color = 'orange';
+            
+            if (!patchList || !Array.isArray(patchList) || patchList.length === 0) {
+                console.warn("收到空的或无效的收藏比赛补丁数据", patchList);
+                updateStatusEl.textContent = `收藏数据更新失败: 无有效数据`;
+                updateStatusEl.style.color = 'red';
+                return;
+            }
+
+            if (!window.scrapedData) {
+                console.warn("window.scrapedData 尚未定义，无法应用收藏比赛补丁。");
+                updateStatusEl.textContent = `收藏数据更新失败: 主数据未加载`;
+                updateStatusEl.style.color = 'red';
+                return;
+            }
+
+            // 在更新 window.scrapedData 之前，备份当前的 latest_odds 到 previousLatestOdds
+            // 只备份将被patch更新的收藏比赛，以确保数据对应
+            const patchMap = new Map();
+            patchList.forEach(patch => {
+                patchMap.set(patch.match_id_on_site, patch);
+            });
+
+            window.scrapedData.forEach(match => {
+                if (patchMap.has(match.match_id_on_site)) { // 如果这场比赛在补丁列表中
+                    const matchEffectiveDate = new Date(match.match_time); // 用于 parseDateTimeWithYear 函数
+
+                    match.all_odds_details.forEach(detail => {
+                        if (detail.odds_history && detail.odds_history.length > 0) {
+                            // 备份时需要先排序，以确保拿到真正的最新值
+                            const sortedHistory = [...detail.odds_history];
+                            sortedHistory.sort((a, b) => {
+                                const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                                const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+                                if (!dateA || isNaN(dateA.getTime())) return 1;
+                                if (!dateB || isNaN(dateB.getTime())) return -1;
+                                return dateB.getTime() - dateA.getTime(); // 最新在前
+                            });
+                            
+                            const latest = sortedHistory[0]; 
+                            if (latest) {
+                                const homeKey = `${match.match_id_on_site}_${latest.handicap}_home`;
+                                const awayKey = `${match.match_id_on_site}_${latest.handicap}_away`;
+                                previousLatestOdds[homeKey] = latest.home_odds;
+                                previousLatestOdds[awayKey] = latest.away_odds;
+                            }
+                        }
+                    });
+                    match.handicapAnalysis.forEach(analysis => {
+                        if (analysis.history && analysis.history.length > 0 && analysis.handicap) { // 确保analysis.handicap存在
+                             // 备份时需要先排序，以确保拿到真正的最新值
+                            const sortedGroupHistory = [...analysis.history];
+                            sortedGroupHistory.sort((a, b) => {
+                                const dateA = parseDateTimeWithYear(a.change_time, matchEffectiveDate);
+                                const dateB = parseDateTimeWithYear(b.change_time, matchEffectiveDate);
+                                if (!dateA || isNaN(dateA.getTime())) return 1;
+                                if (!dateB || isNaN(dateB.getTime())) return -1;
+                                return dateB.getTime() - dateA.getTime(); // 最新在前
+                            });
+
+                            const latest = sortedGroupHistory[0]; 
+                            if (latest) {
+                                const homeKey = `${match.match_id_on_site}_${analysis.handicap}_home`;
+                                const awayKey = `${match.match_id_on_site}_${analysis.handicap}_away`;
+                                previousLatestOdds[homeKey] = latest.home_odds;
+                                previousLatestOdds[awayKey] = latest.away_odds;
+                            }
+                        }
+                    });
+                }
+            });
+            savePreviousLatestOdds(); // 保存备份到 localStorage
+
+
+            let updatedScrapedData = window.scrapedData.map(match => {
+                const patch = patchMap.get(match.match_id_on_site);
+                if (patch) {
+                    // 创建一个新对象，合并原有数据和补丁数据，避免直接修改原始match对象
+                    return {
+                        ...match,
+                        all_odds_details: patch.all_odds_details,
+                        // 如果有其他需要合并的顶层属性，在这里添加
+                    };
+                }
+                return match;
+            });
+
+            updatedScrapedData = updatedScrapedData.filter(m => {
+                // 如果一个比赛先前存在，但补丁中不再有它，并且它也不再是收藏，
+                // 或者它已经被 deletionManager 标记为删除，则可以在这里移除它。
+                // 但这里通常只处理更新，删除由 deletionManager 负责过滤。
+                // 确保 processAllData 过滤掉无效数据。
+                return true; 
+            });
+
+            window.scrapedData = updatedScrapedData;
+            processAllData(window.scrapedData); // 重新处理数据以更新 alert 状态和 handicapAnalysis
+            refreshUI(); // 收藏数据更新也需要刷新UI
+            console.log("收藏比赛数据已更新并刷新 UI。");
+            updateStatusEl.textContent = `上次更新: ${new Date().toLocaleTimeString()} (收藏)`;
+            updateStatusEl.style.color = 'green';
+        }
+
+
+        function handleStatusUpdate({ message, color }) {
+            updateStatusEl.textContent = message;
+            updateStatusEl.style.color = color;
+        }
+
+        if (window.electronAPI) { // 确保electronAPI存在
+            window.electronAPI.onMatchDataUpdate(handleDataUpdate);
+            window.electronAPI.onStatusUpdate(handleStatusUpdate);
+            window.electronAPI.onFavoriteDataUpdate(handleFavoriteDataUpdate); 
+            // 由于不再需要主进程控制窗口置顶和闪烁，这一行可以移除或注释掉
+            // window.electronAPI.send('reset-window-alert');
+        } else {
+            console.warn("Electron API (window.electronAPI) 未找到，与主进程的特定交互功能将不起作用。");
+        }
+        
+        updateStatusEl.textContent = '正在初始化并执行首次数据抓取，请稍候...';
+        updateStatusEl.style.color = 'var(--text-secondary-color)';
+    });
+    
+</script>
+
+</body>
+</html>
