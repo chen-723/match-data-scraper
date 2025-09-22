@@ -115,7 +115,7 @@ async function startApp() {
                 datesToScrape.push(yesterday);
                 datesToScrape.push(now);
                 console.log('当前时间在上午11点之前，URL将使用昨天和今天的日期。');
-            } else { // 11点后爬取今天和明天
+            } else { // 11点后爬取今天和明天1
                 const tomorrow = new Date(now);
                 tomorrow.setDate(now.getDate() + 1);
                 datesToScrape.push(now);
