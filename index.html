@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>比赛数据 - 过滤无效盘口 (V20) - 短暂的纯前端警报</title>
+    <!-- 登录页样式 -->
+<style>
+  #loginWrap{position:fixed;inset:0;background:#f4f6f9;display:flex;align-items:center;justify-content:center;z-index:9999}
+  #loginBox{width:320px;padding:25px;border:1px solid #ddd;border-radius:8px;background:#fff}
+  #loginBox h3{margin:0 0 15px;text-align:center}
+  #loginBox input{width:100%;margin:6px 0;padding:8px;box-sizing:border-box}
+  #loginBox button{width:100%;padding:8px;background:#3498db;color:#fff;border:0;border-radius:4px;cursor:pointer}
+  #loginTip{height:20px;color:#e74c3c;font-size:14px;text-align:center;margin-top:6px}
+  /* 主界面默认隐藏 */
+  #mainApp{display:none}
+</style>
     <style>
     /* =======================================================
     * CSS 变量定义 (保持不变)
@@ -216,8 +227,60 @@
     .odds-table { width: 100%; border-collapse: collapse; } .odds-table th, .odds-table td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 0.9em; } .odds-table th { background-color: #f2f2f2; color: #333; }
     .status-button { padding:5px 10px;border-radius:5px;color:white;font-size:.8em;border:none;min-width:40px;text-align:center; } .status-即 { background-color: red; } .status-早 { background-color: green; }
 </style>
+<script>
+  /* ===== 登录相关 ===== */
+  const LOGIN_URL = 'http://111.230.109.198:8000/login.php?action=login';
+  const $ = s => document.querySelector(s);
+
+  function showLogin(){               // 显示登录层
+    $('#loginWrap').style.display='flex';
+    $('#mainApp').style.display='none';
+  }
+  function hideLogin(){               // 隐藏登录层
+    $('#loginWrap').style.display='none';
+    $('#mainApp').style.display='block';
+  }
+  async function doLogin(){
+    const user = $('#loginUser').value.trim();
+    const pass = $('#loginPass').value.trim();
+    if(!user||!pass) return $('#loginTip').textContent='用户名或密码为空';
+    try{
+      const res=await fetch(LOGIN_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:`username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`
+      });
+      const json=await res.json();
+      if(json.status==='ok'){
+        localStorage.setItem('logged','1');   // 写登录态
+        $('#loginTip').textContent='';
+        hideLogin();
+        startApp();                            // 启动真正的业务
+      }else{
+        $('#loginTip').textContent=json.msg||'账号或密码错误';
+      }
+    }catch(e){
+      $('#loginTip').textContent='网络/接口异常';
+    }
+  }
+  function logout(){                    // 退出登录（可绑定按钮）
+    localStorage.removeItem('logged');
+    location.reload();
+  }
+</script>
 </head>
 <body>
+    <!-- 登录遮罩 -->
+<div id="loginWrap">
+  <div id="loginBox">
+    <h3>用户登录</h3>
+    <input id="loginUser" type="text" placeholder="用户名">
+    <input id="loginPass" type="password" placeholder="密码">
+    <button id="loginBtn">登录</button>
+    <div id="loginTip"></div>
+  </div>
+</div>
+<div id="mainApp">
     <div class="container">
         <h1>足球比赛赔率数据</h1>
 
@@ -253,6 +316,7 @@
         <div id="alert-matches-content" class="tab-content" style="display:none;"><div id="alert-matches-container"></div></div>
         <div id="favorite-matches-content" class="tab-content" style="display:none;"><div id="favorite-matches-container"></div></div>
     </div>
+    </div><!-- /mainApp -->
     <div id="handicapDetailModal" class="modal">
         <div class="modal-content">
             <span class="modal-close">&times;</span>
@@ -355,7 +419,7 @@
     }
 
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function startApp() {
         const containers = { all: document.getElementById('matches-container'), alert: document.getElementById('alert-matches-container'), favorite: document.getElementById('favorite-matches-container') };
         const tabs = { all: document.getElementById('all-matches-tab'), alert: document.getElementById('alert-matches-tab'), favorite: document.getElementById('favorite-matches-tab') };
         const contents = { all: document.getElementById('all-matches-content'), alert: document.getElementById('alert-matches-content'), favorite: document.getElementById('favorite-matches-content') };
@@ -1542,8 +1606,22 @@ function showModal(matchId, filterHandicap) {
         }
         
         updateStatusEl.textContent = '正在初始化并执行首次数据抓取，请稍候...';
-        updateStatusEl.style.color = 'var(--text-secondary-color)';
-    });
+        // updateStatusEl.style.color = 'var(--text-secondary-color)';
+    }
+    /* 页面加载时：已登录就进主页，否则留登录页 */
+document.addEventListener('DOMContentLoaded', () => {
+  // 绑定登录按钮
+  $('#loginBtn').onclick = doLogin;
+  // 回车键触发登录
+  $('#loginPass').onkeyup = e => { if(e.key==='Enter') doLogin(); };
+
+  if(localStorage.getItem('logged')==='1'){
+    hideLogin();   // 直接显示主界面
+    startApp();    // 启动业务
+  }else{
+    showLogin();   // 仅显示登录层
+  }
+});
     
 </script>
 
