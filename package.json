@@ -29,7 +29,9 @@
     "**/*.node", 
     "**/node_modules/playwright-core/**/*", 
     "**/node_modules/playwright/**/*",       
-    "**/node_modules/p-limit/**/*"           
+    "**/node_modules/p-limit/**/*" ,
+    "**/node_modules/yocto-queue/**/*",
+    "favoriteWorker.js"          
   ],
     "extraResources": [
       {

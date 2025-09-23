@@ -115,7 +115,7 @@ async function startApp() {
                 datesToScrape.push(yesterday);
                 datesToScrape.push(now);
                 console.log('当前时间在上午11点之前，URL将使用昨天和今天的日期。');
-            } else { // 11点后爬取今天和明天1
+            } else { // 11点后爬取今天和明天
                 const tomorrow = new Date(now);
                 tomorrow.setDate(now.getDate() + 1);
                 datesToScrape.push(now);
@@ -370,84 +370,147 @@ try {
 
 
 /* ========== 收藏比赛独立爬虫 ========== */
+/* ========== 收藏比赛独立爬虫 ========== */
 const { Worker } = require('worker_threads');
 let favoriteWorker = null;
 const favoriteMatchIds = new Set();
+// 确保 scrapedMatchData 和 processedData 在 main.js 的顶层作用域可访问
+// 或者通过 closure 传递给 startApp 函数内部，这里假设它们在 startApp 内部定义且可访问
+// ... (startApp函数定义开始) ...
+// let scrapedMatchData = [];
+// let processedData   = [];
+// let mainWindow;
+// ... (startApp函数定义结束) ...
+
 
 /* 工具：拿窗口 */
 function getMainWindow() {
+  // 确保这个函数在 main.js 的顶部或者在 startApp 作用域内可以访问到 mainWindow
+  // 如果 mainWindow 是 startApp 作用域内的局部变量，这个函数需要改造
+  // 或者直接在 startApp 函数内部调用 mainWindow.webContents.send
   return BrowserWindow.getAllWindows()?.[0];
 }
 
-/* 工具：把补丁合并到内存数据 */
-// function applyPatchToScrapedData(patchList) {
-//   if (!Array.isArray(patchList) || !patchList.length) return;
-
-//   // 1. 深拷贝当前主列表（防止直接改引用）
-//   const merged = JSON.parse(JSON.stringify(window.scrapedData || []));
-
-//   // 2. 逐个补丁合并
-//   patchList.forEach(patch => {
-//     const target = merged.find(m => m.match_id_on_site === patch.match_id_on_site);
-//     if (!target) return;                  // 主列表没这场比赛就丢弃
-//     target.all_odds_details = patch.all_odds_details;
-//     // 如果以后还要合并 handicapAnalysis，同理写这里
-//   });
-
-//   // 3. 重新走你已有的「加工 + 渲染」流程
-//   processAllData(merged);                 // 就是你主爬虫回来调的那个函数
-//   return window.processedData;              // 返回已加工好的完整比赛数组
-// }
-
+// 你的 applyPatchToScrapedData 是注释掉的，暂时不考虑
 
 function startFavoriteWorker() {
-  if (favoriteWorker) return;
+  if (favoriteWorker) {
+    console.log('[Main] FavoriteWorker 已经在运行。');
+    return;
+  }
 
   try {
+    let playwrightCorePath;
+    let pLimitPath;
+
+    if (app.isPackaged) {
+      // 打包环境
+      playwrightCorePath = path.join(
+        process.resourcesPath,
+        'app.asar.unpacked',
+        'node_modules',
+        'playwright-core'
+      );
+      pLimitPath = path.join(
+        process.resourcesPath,
+        'app.asar.unpacked',
+        'node_modules',
+        'p-limit',
+        'index.js'
+      );
+    } else {
+      // 开发环境
+      playwrightCorePath = path.dirname(require.resolve('playwright-core'));
+      pLimitPath = require.resolve('p-limit');
+    }
+
+    // Worker 路径（确保 favoriteWorker.js 被 asarUnpack 解包）
+    // 注意：这里的路径需要在 main.js 实际运行环境中正确指向 favoriteWorker.js
     const workerPath = app.isPackaged
-      ? path.join(process.resourcesPath, 'app.asar', 'favoriteWorker.js')
+      ? path.join(process.resourcesPath, 'app.asar.unpacked', 'favoriteWorker.js')
       : path.join(__dirname, 'favoriteWorker.js');
 
-    const workerCode = fs.readFileSync(workerPath, 'utf-8');
-    const playwrightCoreEntry = require.resolve('playwright-core');
-    favoriteWorker = new Worker(workerCode, {
-      eval: true,
-      workerData: { ids: [...favoriteMatchIds],
-        // playwrightCorePath: path.dirname(playwrightCorePath)
-        playwrightCoreEntry
-       }
+    favoriteWorker = new Worker(workerPath, {
+      workerData: {
+        ids: [...favoriteMatchIds],
+        playwrightCorePath,
+        pLimitPath
+      }
     });
 
-    console.log('[Main] FavoriteWorker 启动成功（eval 模式）');
+    console.log('[Main] FavoriteWorker 启动成功（文件模式）');
 
-    favoriteWorker.on('message', patchList => {
-      const win = getMainWindow();
-      if (!win) return;
-      win.webContents.send('favorite-matches-update', patchList);
+    // ★★★ 核心修正：监听 Worker 的消息 ★★★
+    favoriteWorker.on('message', (message) => {
+    console.log('[Main] 收到 FavoriteWorker 数据:', message);
+    const currentMainWindow = getMainWindow();
+    if (currentMainWindow && currentMainWindow.webContents && message && Array.isArray(message)) {
+        console.log('[Main] 正在发送收藏数据到渲染进程 (通过 favorite-matches-update)...'); // 添加日志以确认
+        currentMainWindow.webContents.send('favorite-matches-update', message); // ★★★ 修正这里：统一事件名 
+    } else if (message && message.error) {
+            console.error('[Main] FavoriteWorker 报告错误:', message.stack);
+            if (currentMainWindow && currentMainWindow.webContents) {
+                currentMainWindow.webContents.send('scraping-status-update', { message: `收藏数据更新失败: ${message.stack.split('\n')[0]}`, color: '#e74c3c' });
+            }
+        }
     });
 
-    favoriteWorker.on('error', err => {
-      console.error('[FavoriteWorker] 错误:', err);
-      favoriteWorker = null;
-      setTimeout(startFavoriteWorker, 10_000);
+    favoriteWorker.on('error', (err) => {
+        console.error('[Main] FavoriteWorker 发生错误:', err);
+        const currentMainWindow = getMainWindow();
+        if (currentMainWindow && currentMainWindow.webContents) {
+            currentMainWindow.webContents.send('scraping-status-update', { message: `收藏 Worker 错误: ${err.message}`, color: '#e74c3c' });
+        }
+        favoriteWorker = null; // 确保在错误时清除 Worker 引用以便可以重启
     });
 
-    favoriteWorker.on('exit', code => {
-      console.log('[FavoriteWorker] 退出码:', code);
-      favoriteWorker = null;
+    favoriteWorker.on('exit', (code) => {
+        console.warn(`[Main] FavoriteWorker 已退出，退出码: ${code}`);
+        const currentMainWindow = getMainWindow();
+        if (code !== 0) { // 非正常退出
+            if (currentMainWindow && currentMainWindow.webContents) {
+                currentMainWindow.webContents.send('scraping-status-update', { message: `收藏 Worker 异常退出 (${code})，正在尝试重启...`, color: '#e74c3c' });
+            }
+            // 只有当有收藏ID时才尝试重启
+            if (favoriteMatchIds.size > 0) {
+                console.log('[Main] 收藏 Worker 异常退出，尝试在5秒后重启...');
+                setTimeout(startFavoriteWorker, 5000); // 5秒后尝试重启
+            }
+        } else {
+             // 正常退出，如果是因为没有收藏ID而退出，则不尝试重启
+             if (currentMainWindow && currentMainWindow.webContents) {
+                currentMainWindow.webContents.send('scraping-status-update', { message: '收藏 Worker 已停止。', color: 'var(--text-secondary-color)' });
+            }
+        }
+        favoriteWorker = null; // 确保在退出时清除 Worker 引用
     });
 
   } catch (err) {
     console.error('[Main] 启动 FavoriteWorker 失败:', err);
+    const currentMainWindow = getMainWindow();
+    if (currentMainWindow && currentMainWindow.webContents) {
+      currentMainWindow.webContents.send('scraping-status-update', { message: `启动收藏 Worker 失败: ${err.message}`, color: '#e74c3c' });
+    }
   }
 }
 
+// ipcMain.on('update-favorites', ...) 这个函数是触发 Worker 启动或更新 ID 的关键
 ipcMain.on('update-favorites', (_, ids) => {
   favoriteMatchIds.clear();
   ids.forEach(id => favoriteMatchIds.add(id));
   if (favoriteWorker) {
-    favoriteWorker.postMessage({ type: 'setIds', ids });
+    // Worker 存在，更新 IDs
+    favoriteWorker.postMessage({ type: 'setIds', ids: [...favoriteMatchIds] });
   } else if (favoriteMatchIds.size) {
+    // Worker 不存在且有收藏ID，启动 Worker
     startFavoriteWorker();
+  } else {
+      // Worker 不存在且没有收藏ID，确保 Worker 被停止或不启动
+      if (favoriteWorker) {
+          favoriteWorker.terminate(); // 停止 Worker
+          favoriteWorker = null;
+      }
+      console.log('[Main] 无收藏比赛，FavoriteWorker 未启动或已停止。');
   }
 });
+

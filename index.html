@@ -283,6 +283,7 @@
 <div id="mainApp">
     <div class="container">
         <h1>足球比赛赔率数据</h1>
+        <button id="logoutBtn" style="position:absolute;top:10px;right:10px;z-index:9999;">退出登录</button>
 
         <!-- ==================== HTML 控件修改 ==================== -->
         <div class="controls">
@@ -480,6 +481,11 @@
 
         cleanFavoritesButton.addEventListener('click', () => {
             favoritesManager.clean();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('logged');
+            location.reload();
         });
 
         searchInput.addEventListener('input', () => {
