@@ -223,8 +223,12 @@
 
         <!-- ==================== HTML 控件修改 ==================== -->
         <div class="controls">
-            <label for="fluctuation-count">波动次数:</label> <input type="number" id="fluctuation-count" placeholder="只填此项" step="1" min="0">
-            <label for="target-value">目标值:</label> <input type="number" id="target-value" placeholder="只填此项" step="0.01">
+            <label for="fluc-min">波动次数:</label>
+            <input type="number" id="fluc-min" placeholder="最小" step="1" min="0">
+            <input type="number" id="fluc-max" placeholder="最大" step="1" min="0">
+            <label for="target-min">目标值:</label>
+            <input type="number" id="target-min" placeholder="最小" step="0.01">
+            <input type="number" id="target-max" placeholder="最大" step="0.01">
             <button id="apply-settings">应用设置</button>
             <input type="search" id="search-input" placeholder="按球队或联赛搜索...">
             <span id="update-status"></span>
@@ -388,6 +392,8 @@
 
         let currentTargetValue = NaN; 
         let currentFluctuationCount = NaN; 
+        let flucRange = { min: NaN, max: NaN };   // 波动次数范围
+        let targetRange = { min: NaN, max: NaN }; // 目标值范围
         let currentSearchTerm = '';
         let activeTab = 'all';
 
@@ -397,17 +403,16 @@
         }
 
         applySettingsButton.addEventListener('click', () => {
-            const targetValueInput = document.getElementById('target-value').value;
-            const fluctuationCountInput = document.getElementById('fluctuation-count').value;
+            flucRange.min = parseInt(document.getElementById('fluc-min').value) || NaN;
+            flucRange.max = parseInt(document.getElementById('fluc-max').value) || NaN;
+            targetRange.min = parseFloat(document.getElementById('target-min').value) || NaN;
+            targetRange.max = parseFloat(document.getElementById('target-max').value) || NaN;
 
-            currentTargetValue = targetValueInput ? parseFloat(targetValueInput) : NaN;
-            currentFluctuationCount = fluctuationCountInput ? parseInt(fluctuationCountInput, 10) : NaN;
-
-            if (window.scrapedData) { 
-                processAllData(window.scrapedData); 
+            if (window.scrapedData) {
+                processAllData(window.scrapedData);
                 refreshUI();
             }
-        });
+            });
 
         cleanFavoritesButton.addEventListener('click', () => {
             favoritesManager.clean();
@@ -619,23 +624,27 @@
                     const latestHomeOddsNum = parseFloat(latestRecord.home_odds);
                     const change_count = sortedHistory.length - 1; // 变化次数是总记录数-1
 
-                    if (!matchShouldBeAlerted) { 
-                        const targetValueConditionMet = !isNaN(currentTargetValue) && !isNaN(latestHomeOddsNum) && latestHomeOddsNum >= currentTargetValue;
-                        const fluctuationConditionMet = !isNaN(currentFluctuationCount) && change_count >= currentFluctuationCount;
+                    // 替换成下面这一段，其余代码不动
+                    const changeCountInRange =
+                    (!isNaN(flucRange.min) ? change_count >= flucRange.min : true) &&
+                    (!isNaN(flucRange.max) ? change_count <= flucRange.max : true);
 
-                        if (!isNaN(currentTargetValue) && !isNaN(currentFluctuationCount)) { 
-                            if (targetValueConditionMet && fluctuationConditionMet) {
-                                matchShouldBeAlerted = true;
-                            }
-                        } else if (!isNaN(currentTargetValue)) { 
-                            if (targetValueConditionMet) {
-                                matchShouldBeAlerted = true;
-                            }
-                        } else if (!isNaN(currentFluctuationCount)) { 
-                            if (fluctuationConditionMet) {
-                                matchShouldBeAlerted = true;
-                            }
-                        }
+                    const latestOddsInRange =
+                    (!isNaN(targetRange.min) ? latestHomeOddsNum >= targetRange.min : true) &&
+                    (!isNaN(targetRange.max) ? latestHomeOddsNum <= targetRange.max : true);
+
+                    if (
+                    (!isNaN(flucRange.min) || !isNaN(flucRange.max)) &&
+                    (!isNaN(targetRange.min) || !isNaN(targetRange.max))
+                    ) {
+                    // 两个范围都填写了，必须同时满足
+                    if (changeCountInRange && latestOddsInRange) matchShouldBeAlerted = true;
+                    } else if (!isNaN(flucRange.min) || !isNaN(flucRange.max)) {
+                    // 只填了波动范围
+                    if (changeCountInRange) matchShouldBeAlerted = true;
+                    } else if (!isNaN(targetRange.min) || !isNaN(targetRange.max)) {
+                    // 只填了目标值范围
+                    if (latestOddsInRange) matchShouldBeAlerted = true;
                     }
 
                     const home_odds_change_amount = (!isNaN(initialHomeOddsNum) && !isNaN(latestHomeOddsNum)) ? (latestHomeOddsNum - initialHomeOddsNum).toFixed(3) : '-';
