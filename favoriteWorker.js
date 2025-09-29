@@ -1,7 +1,9 @@
 // favoriteWorker.js - 修正版本 (重点解决打包路径问题)
 
 const path = require('path');
+process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(__dirname, '..', 'playwright-browsers');
 const { parentPort, workerData } = require('worker_threads');
+console.log('[FavoriteWorker] 浏览器路径:', process.env.PLAYWRIGHT_BROWSERS_PATH);
 // 注意：这里不再需要 Module 和 originalResolveFilename
 const { pathToFileURL } = require('url');
 

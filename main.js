@@ -3,6 +3,14 @@ const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { Worker } = require('worker_threads');   // ★ 必须引入 Worker
+/* 必须最先执行 */
+if (app.isPackaged) {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(
+    process.resourcesPath,
+    'playwright-browsers'
+  );
+  console.log('[TOP] 提前设置 PLAYWRIGHT_BROWSERS_PATH:', process.env.PLAYWRIGHT_BROWSERS_PATH);
+}
 const { chromium } = require('playwright-core');
 
 async function startApp() {
