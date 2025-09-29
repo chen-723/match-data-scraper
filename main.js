@@ -3,7 +3,7 @@ const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { Worker } = require('worker_threads');   // ★ 必须引入 Worker
-/* 必须最先执行 */
+/* 必须最先执行 设置playwright路径*/
 if (app.isPackaged) {
   process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(
     process.resourcesPath,
@@ -15,7 +15,7 @@ const { chromium } = require('playwright-core');
 
 async function startApp() {
     const { default: pLimit } = await import('p-limit');
-    const UPDATE_INTERVAL_MS = 10 * 60 * 1000;
+    const UPDATE_INTERVAL_MS = 25 * 60 * 1000;
 
     // ====== 共享数据 ======
     let scrapedMatchData = [];
